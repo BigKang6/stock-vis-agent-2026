@@ -103,6 +103,11 @@
     @media(max-width:1120px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:800px){.stress-grid{grid-template-columns:1fr}}
     @media(max-width:590px){.role-grid{grid-template-columns:1fr}.topbar{padding:14px}.page-wrap{padding:12px}}
+    .second-look{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--surface);border:1px solid var(--border);border-left:4px solid #237665;border-radius:12px;padding:16px 20px;box-shadow:var(--shadow)}
+    .second-look h2{font-size:17px;margin:0 0 6px;line-height:1.45}
+    .second-look p{font-size:14px;line-height:1.65;margin:0;color:var(--text-muted)}
+    .second-look .btn{flex-shrink:0;text-decoration:none;justify-content:center}
+    @media(max-width:800px){.second-look{align-items:stretch;flex-direction:column;gap:10px}}
   </style>
 </head>
 <body>
@@ -134,6 +139,13 @@
       <a class="btn btn-primary" href="./roles/journalist.html">打开新闻专题 →</a>
     </article>
   </div>
+  <section class="second-look" aria-labelledby="retailCompareTitle">
+    <div>
+      <h2 id="retailCompareTitle">招商银行和中国平安，谁涨得多、回撤小？</h2>
+      <p>普通股民也可以在电脑上比较两只股票。点选 9 月，再与全年对照，看看涨幅排序和最大回撤怎么变。</p>
+    </div>
+    <a class="btn" href="./roles/retail_compare.html">打开双股对比 →</a>
+  </section>
   <h2 class="section-heading">三次压力测试</h2>
   <div class="stress-grid">
     <article class="role-card"><div><span class="role-badge">01</span><h2>用 3D 饼图看十二只持仓？</h2><p class="role-meta">相近的扇区容易受透视影响。改按示例权重排序，再对照各自的收益贡献。</p></div>
@@ -147,9 +159,9 @@
   <section class="compare-table-wrap" aria-label="四个角色的输出比较" tabindex="0">
     <table class="compare-tbl"><thead><tr><th>对比维度</th><th>证券公司</th><th>量化研究员</th><th>普通股民</th><th>财经记者</th></tr></thead><tbody>
       <tr><td>范围</td><td>指数、行业、成交额与样本广度</td><td>18 只样本股的日收益率</td><td>比亚迪与行业、大盘基准</td><td>市场、行业及代表个股</td></tr>
-      <tr><td>视图</td><td>4 张图，树图、指数走势、热力图、告警条形图</td><td>4 张图和 1 张明细表，含气泡图、矩阵和分布图</td><td>5 组视图，从全年走势到持有试算</td><td>5 组视图，从指数概览到双股对照</td></tr>
+      <tr><td>视图</td><td>4 张图，树图、指数走势、热力图、告警条形图</td><td>4 张图和 1 张明细表，含气泡图、矩阵和分布图</td><td>手机复盘 5 组，电脑双股对比 3 组</td><td>5 组视图，从指数概览到双股对照</td></tr>
       <tr><td>编码</td><td>面积看规模，填色看涨跌</td><td>位置看风险与收益，面积看市值</td><td>共享时间轴，柱长对照月度变化</td><td>位置与连线突出阶段差异</td></tr>
-      <tr><td>交互</td><td>调节阈值，点击月份联动走势</td><td>选择股票对，重算组合指标</td><td>切换事件，调整持有区间</td><td>筛选样本，复制核查后的导语</td></tr>
+      <tr><td>交互</td><td>调节阈值，点击月份联动走势</td><td>选择股票对，重算组合指标</td><td>切换事件、选择月份、调整持有区间</td><td>筛选样本，复制核查后的导语</td></tr>
       <tr><td>信息密度</td><td>大屏集中监测，较高</td><td>桌面并列图表，高</td><td>手机逐段阅读，较低</td><td>专题分区阅读，中等</td></tr>
       <tr><td>叙事</td><td>从全局钻取异常</td><td>读者自主探索</td><td>先给线索，后开放试算</td><td>注释图表与分区海报</td></tr>
     </tbody></table>
