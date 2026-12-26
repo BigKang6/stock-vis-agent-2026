@@ -285,27 +285,27 @@
 <body>
   <header class="topbar">
     <div class="topbar-title-wrap">
-      <span class="role-badge">财经记者 · 深度数据新闻专题（注解图表 + 分区海报）</span>
-      <h1>2024 A 股结构分化复盘：沪深 300 涨 14.68% 背后的“9·24 剪刀差”与行业龙头温差</h1>
-      <p class="subtitle">覆盖 2024-01-02 至 2024-12-31（242 个交易日）｜自然年收益率基准 2023-12-29，个股前复权（qfq/fqt=1）</p>
+      <span class="role-badge">财经记者 · 数据核查</span>
+      <h1>沪深 300 全年涨了 14.68%，9 月 24 日前后有哪些变化？</h1>
+      <p class="subtitle">覆盖 2024-01-02 至 2024-12-31（242 个交易日）｜收益率以 2023-12-29 收盘为年初基准；走势图以 2024-01-02 收盘为 100｜个股前复权</p>
     </div>
     <div class="topbar-actions">
       <a class="btn" href="../index.html">← 返回总门户</a>
       <button class="btn" id="btnColorblind" type="button">色盲友好模式（橙涨/蓝跌）</button>
       <button class="btn" id="btnResetAll" type="button">一键重置筛选</button>
-      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡（R30）</button>
+      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡</button>
     </div>
   </header>
 
   <main class="page-shell">
-    <!-- 报道导语与章节导航（R21 防辛普森悖论 + R28 平衡型新闻叙事） -->
+    <!-- 报道导语与章节导航（R21 阶段比较 + R28 平衡型新闻叙事） -->
     <section class="editorial-deck" aria-label="专题导语">
       <div class="editorial-kicker">DATA JOURNALISM SPECIAL · 2024 A-SHARE REVIEW</div>
       <p class="editorial-lead" id="editorialLead">正在加载 2024 真实市场数据摘要…</p>
       <div class="editorial-meta-row">
         <div id="editorialDateline">口径：全页数据动态读取自 2024 A 股统一真实行情数据集，支持任意区间核验</div>
         <nav class="chapter-nav" aria-label="专题章节锚点">
-          <a class="chapter-pill" href="#sec-scissor">01 时间剪刀差</a>
+          <a class="chapter-pill" href="#sec-scissor">01 分段看涨跌</a>
           <a class="chapter-pill" href="#sec-sectors">02 十二行业反转</a>
           <a class="chapter-pill" href="#sec-stocks">03 十八龙头温差</a>
           <a class="chapter-pill" href="#sec-factcheck">04 事实核验与配文引用</a>
@@ -316,7 +316,7 @@
     <!-- 状态反馈栏（R27 缩小评估鸿沟） -->
     <section class="status-strip" id="statusStrip" aria-live="polite">
       <div>当前时间窗口：<strong id="statusRange">2024-01-02 至 2024-12-31（242 个交易日）</strong></div>
-      <div>行业筛选：<strong id="statusSector">全部 12 个一级行业</strong></div>
+      <div>行业筛选：<strong id="statusSector">全部 12 组行业</strong></div>
       <div>聚焦核验个股：<strong id="statusStock">东方财富（300059.SZ）</strong></div>
       <div>当前色板：<strong id="statusPalette">传统红涨绿跌</strong></div>
     </section>
@@ -328,7 +328,7 @@
     <section class="view-grid">
       <!-- 第一节：时间维度剪刀差 -->
       <div class="section-divider" id="sec-scissor">
-        <h2>一、时间剪刀差：全年收益为何主要集中在 9·24 之后？</h2>
+        <h2>一、分段看涨跌：全年收益为何主要集中在 9·24 之后？</h2>
         <span class="sec-note">拖拽底部滑块或点击预设阶段按钮，顶部核心指标卡与下方走势对照将同步重算（R26）</span>
       </div>
 
@@ -352,15 +352,15 @@
 
       <!-- 第二节：行业反转与龙头象限 -->
       <div class="section-divider" id="sec-sectors">
-        <h2>二、行业与龙头切面：12 个一级行业的阶段位移与 18 龙头四象限分化</h2>
+        <h2>二、行业与龙头切面：12 个行业的阶段位移与 18 龙头四象限分化</h2>
         <span class="sec-note">点击左侧行业行或右侧散点，可联动筛选并高亮对应行业与个股（R26）</span>
       </div>
 
       <article class="vis-card col-6" data-view-card="view2">
         <div class="vis-card-header">
           <div>
-            <h2 class="vis-card-title">视图 2：12 个互斥一级行业“9·24 前 vs 9·24 后”反转哑铃图</h2>
-            <p class="vis-card-sub">共用水平 0% 基准线（单位：%）；空心菱形=9·24 前累计涨跌，实心圆点=9·24 后累计涨跌；点击行业联动筛选右侧与下方龙头视图</p>
+            <h2 class="vis-card-title">视图 2：12 个选取的行业“9·24 前 vs 9·24 后”反转哑铃图</h2>
+            <p class="vis-card-sub">共同 0% 参考线；前段截至 9 月 23 日收盘、相对 2023-12-29，后段从 9 月 24 日至年末、相对 9 月 23 日收盘（单位：%）；点击行业联动筛选右侧与下方龙头视图</p>
           </div>
           <div class="vis-controls" id="ctrlView2">
             <button class="btn active" type="button" data-sector-sort="retPrevYear">按全年</button>
@@ -369,7 +369,7 @@
             <button class="btn" type="button" data-sector-sort="swing">按反转跨度</button>
           </div>
         </div>
-        <div id="chart2" class="chart-box mid-tall" role="img" aria-label="12个互斥一级行业板块在2024年9月24日前后的阶段涨跌幅反转哑铃图，横轴为百分比涨跌幅并标示0%参考线"></div>
+        <div id="chart2" class="chart-box mid-tall" role="img" aria-label="12个选取的行业板块在2024年9月24日前后的阶段涨跌幅反转哑铃图，横轴为百分比涨跌幅并标示0%参考线"></div>
         <div id="alt2"></div>
       </article>
 
@@ -377,7 +377,7 @@
         <div class="vis-card-header">
           <div>
             <h2 class="vis-card-title">视图 3：18 只跨行业龙头“9·24 前 vs 9·24 后”四象限分化散点图</h2>
-            <p class="vis-card-sub">横轴=9·24 前涨跌（%），纵轴=9·24 后涨跌（%）；虚线曲线为全年 0% 盈亏平衡线；按 5 个行业大类着色（R15）；点击散点查看走势对照</p>
+            <p class="vis-card-sub">横轴=截至 9 月 23 日相对上年末的涨跌（%），纵轴=9 月 24 日至年末相对 9 月 23 日收盘的涨跌（%）；虚线曲线为全年 0% 盈亏平衡线；按 5 个行业大类着色（R15）；点击散点查看走势对照</p>
           </div>
           <div class="vis-controls">
             <button class="btn" id="btnClearSector" type="button">显示全部行业</button>
@@ -698,12 +698,12 @@
           "<strong>报道核心发现：</strong>若仅看 2024 年末收盘，沪深 300 全年上涨 <strong>" +
           VisKit.fmtPct(hs300.retPrevYear) + "</strong>、上证指数上涨 <strong>" + VisKit.fmtPct(shIdx.retPrevYear) +
           "</strong>，似乎呈现整体回暖。但按时间与结构拆解后，市场存在显著的“冰火分化”：" +
-          "① <strong>时间剪刀差</strong>：9·24 政策节点前沪深 300 年内累跌 <strong>" + VisKit.fmtPct(hs300.retPre924) +
+          "① <strong>分段看涨跌</strong>：9·24 政策节点前沪深 300 年内累跌 <strong>" + VisKit.fmtPct(hs300.retPre924) +
           "</strong>，两市单日成交一度缩至 <strong>" + DS.market.minTurnoverDay.amountYi.toLocaleString("zh-CN") +
           " 亿元</strong>（" + DS.market.minTurnoverDay.date + "）；9·24 之后沪深 300 反弹 <strong>" + VisKit.fmtPct(hs300.retPost924) +
           "</strong>，单日成交峰值达 <strong>" + DS.market.peakTurnoverDay.amountYi.toLocaleString("zh-CN") +
           " 亿元</strong>（" + DS.market.peakTurnoverDay.date + "，峰谷比 " + turnRatio + " 倍）；" +
-          "② <strong>行业与龙头温差</strong>：12 个一级行业全年首尾极差达 <strong>" + secSpread +
+          "② <strong>行业与龙头温差</strong>：12 个行业全年首尾极差达 <strong>" + secSpread +
           " 个百分点</strong>（" + topSec.name + " " + VisKit.fmtPct(topSec.retPrevYear) + " vs " + botSec.name + " " +
           VisKit.fmtPct(botSec.retPrevYear) + "），18 只跨行业代表龙头首尾极差更扩大至 <strong>" + stkSpread +
           " 个百分点</strong>（" + topStk.name + " " + VisKit.fmtPct(topStk.retPrevYear) + " vs " + botStk.name + " " +
@@ -726,7 +726,7 @@
           dates[sIdx] + " 至 " + dates[eIdx] + "（" + dayCnt + " 个交易日）";
         document.getElementById("statusSector").textContent =
           state.selectedSector === "ALL"
-            ? "全部 12 个一级行业（18 只代表龙头）"
+            ? "全部 12 组行业（18 只代表龙头）"
             : state.selectedSector + "（含 " + stocks.filter(function (s) { return s.sector === state.selectedSector; }).length + " 只代表龙头）";
         const cmpStk = getCompareStock();
         document.getElementById("statusStock").textContent = cmpStk
@@ -771,7 +771,7 @@
           '  <div class="kpi-sub">峰 ' + tStat.maxV.toFixed(0) + " 亿(" + tStat.maxDate.slice(5) + ") / 谷 " + tStat.minV.toFixed(0) + " 亿(" + tStat.minDate.slice(5) + ") · " + tStat.ratio.toFixed(2) + "x</div>" +
           "</div>" +
           '<div class="kpi-card">' +
-          '  <div class="kpi-label">12 一级行业首尾极差</div>' +
+          '  <div class="kpi-label">12 组行业首尾极差</div>' +
           '  <div class="kpi-value">' + secGap.toFixed(2) + ' <span style="font-size:13px;font-weight:500;">个百分点</span></div>' +
           '  <div class="kpi-sub">首：<span class="' + VisKit.clsBySign(secTop.ret) + '">' + secTop.name + " " + VisKit.fmtPct(secTop.ret) + '</span> ｜ 尾：<span class="' + VisKit.clsBySign(secBot.ret) + '">' + secBot.name + " " + VisKit.fmtPct(secBot.ret) + "</span></div>" +
           "</div>" +
@@ -792,14 +792,17 @@
         const tPre = getTurnoverStats(0, idxPre924End);
         const tPost = getTurnoverStats(idx924, totalDays - 1);
         document.getElementById("calloutView1").innerHTML =
-          "<strong>新闻注释（防辛普森悖论，R21）：</strong>" +
-          "2024-01-02 至 09-23（176 个交易日），沪深 300 累跌 <strong>" + VisKit.fmtArrowPct(hs300.retPre924) +
+          "<strong>两个阶段的收益：</strong>" +
+          "截至 2024-09-23（较 2023-12-29 收盘；包含 9 月 23 日，176 个交易日），沪深 300 累跌 <strong>" + VisKit.fmtArrowPct(hs300.retPre924) +
           "</strong>、科创 50 累跌 <strong>" + VisKit.fmtArrowPct(kc50Idx.retPre924) +
           "</strong>，两市日均成交 <strong>" + tPre.avg.toFixed(0) + " 亿元</strong>；" +
-          "9·24 至年末（66 个交易日），沪深 300 反弹 <strong>" + VisKit.fmtArrowPct(hs300.retPost924) +
+          "9·24 至年末（较 9 月 23 日收盘，66 个交易日），沪深 300 反弹 <strong>" + VisKit.fmtArrowPct(hs300.retPost924) +
           "</strong>、科创 50 跃升 <strong>" + VisKit.fmtArrowPct(kc50Idx.retPost924) +
           "</strong>，两市日均成交升至 <strong>" + tPost.avg.toFixed(0) + " 亿元</strong>（放大至前段的 " +
-          (tPost.avg / tPre.avg).toFixed(2) + " 倍）。";
+          (tPost.avg / tPre.avg).toFixed(2) + " 倍）。" +
+          "<br>读图时请注意，折线从 1 月 2 日收盘的 100 起算，至 9 月 23 日为 " +
+          hs300.navSeries[DS.dates.indexOf("2024-09-23")].toFixed(2) + "（" +
+          VisKit.fmtPct(hs300.navSeries[DS.dates.indexOf("2024-09-23")] - 100) + "），与上文相比少计了 1 月 2 日当天的涨跌。";
 
         const turnoverBarData = turnover.map(function (v, idx) {
           const isPost = idx >= idx924;
@@ -936,7 +939,7 @@
                     xAxis: "2024-09-24",
                     lineStyle: { type: "dashed", color: "#0F172A", width: 1.5 },
                     label: {
-                      formatter: "9·24 政策节点\n(沪深300此前-6.36%)",
+                      formatter: "9·24 政策节点\n截至9/23较上年末 " + VisKit.fmtPct(hs300.retPre924),
                       position: "insideEndTop",
                       color: "#0F172A",
                       backgroundColor: "rgba(255,255,255,0.9)",
@@ -1035,7 +1038,7 @@
         const sIdx = state.startIdx;
         const eIdx = state.endIdx;
         const curStat = getTurnoverStats(sIdx, eIdx);
-        VisKit.renderAltSummary("#alt1", "视图 1（指数与两市成交额剪刀差）", [
+        VisKit.renderAltSummary("#alt1", "视图 1（指数与两市成交额）", [
           "当前观察区间：" + dates[sIdx] + " 至 " + dates[eIdx] + "（共 " + curStat.count + " 个交易日）。",
           "沪深 300 区间涨跌 " + VisKit.fmtArrowPct(calcIntervalReturn(hs300, sIdx, eIdx)) +
             "（2024 全年 " + VisKit.fmtArrowPct(hs300.retPrevYear) + "，9·24 前 " + VisKit.fmtArrowPct(hs300.retPre924) + "，9·24 后 " + VisKit.fmtArrowPct(hs300.retPost924) + "）。",
@@ -1120,9 +1123,9 @@
               const swing = s.retPost924 - s.retPre924;
               return (
                 '<div style="font-weight:700;margin-bottom:4px;">' + s.name + "（" + s.code + "）</div>" +
-                "<div>9·24 前（截至 9/23）：<strong>" + VisKit.fmtArrowPct(s.retPre924) + "</strong></div>" +
-                "<div>9·24 后（9/24–年末）：<strong>" + VisKit.fmtArrowPct(s.retPost924) + "</strong></div>" +
-                "<div>两阶段差值（后减前）：<strong>" + VisKit.fmtPct(swing) + " 个百分点</strong></div>" +
+                "<div>9·24 前（截至 9/23，较上年末）：<strong>" + VisKit.fmtArrowPct(s.retPre924) + "</strong></div>" +
+                "<div>9·24 后（9/24–年末，较 9/23 收盘）：<strong>" + VisKit.fmtArrowPct(s.retPost924) + "</strong></div>" +
+                "<div>两阶段差值（后减前）：<strong>" + (swing >= 0 ? "+" : "") + swing.toFixed(2) + " 个百分点</strong></div>" +
                 "<div>2024 全年（自然年）：<strong>" + VisKit.fmtArrowPct(s.retPrevYear) + "</strong></div>" +
                 "<div>行业总市值快照：" + s.totalMcapYi.toLocaleString("zh-CN") + " 亿元</div>" +
                 '<div style="color:#64748B;margin-top:4px;font-size:11px;">点击该行可联动筛选对应行业龙头</div>'
@@ -1225,11 +1228,11 @@
         const topSwing = sectors.slice().sort(function (a, b) { return (b.retPost924 - b.retPre924) - (a.retPost924 - a.retPre924); })[0];
         const prePos = sectors.filter(function (s) { return s.retPre924 > 0; }).map(function (s) { return s.name + "(" + VisKit.fmtPct(s.retPre924) + ")"; });
         const fullNeg = sectors.filter(function (s) { return s.retPrevYear < 0; }).map(function (s) { return s.name + "(" + VisKit.fmtPct(s.retPrevYear) + ")"; });
-        VisKit.renderAltSummary("#alt2", "视图 2（12 行业 9·24 前后反转哑铃图）", [
+        VisKit.renderAltSummary("#alt2", "视图 2（12 组行业 9·24 前后反转哑铃图）", [
           "9·24 之前仅 2 个行业累计上涨：" + prePos.join("、") + "，其余 10 个行业均处于负收益区间。",
-          "9·24 之后全部 12 个行业实现阶段反弹，其中阶段反转跨度最大为 " + topSwing.name + "（从 " + VisKit.fmtPct(topSwing.retPre924) + " 跃升至 " + VisKit.fmtPct(topSwing.retPost924) + "，两段相差 +" + (topSwing.retPost924 - topSwing.retPre924).toFixed(2) + " 个百分点）。",
+          "9·24 之后全部 12 组行业实现阶段反弹，其中阶段反转跨度最大为 " + topSwing.name + "（从 " + VisKit.fmtPct(topSwing.retPre924) + " 跃升至 " + VisKit.fmtPct(topSwing.retPost924) + "，两段相差 +" + (topSwing.retPost924 - topSwing.retPre924).toFixed(2) + " 个百分点）。",
           "2024 全年涨幅前三：" + topAnnual.slice(0, 3).map(function (s) { return s.name + " " + VisKit.fmtArrowPct(s.retPrevYear); }).join("、") + "。",
-          "2024 全年仍收跌的 3 个行业：" + fullNeg.join("、") + "；12 行业全年首尾极差 " + (topAnnual[0].retPrevYear - topAnnual[topAnnual.length - 1].retPrevYear).toFixed(2) + " 个百分点。",
+          "2024 全年仍收跌的 3 个行业：" + fullNeg.join("、") + "；12 组行业全年首尾极差 " + (topAnnual[0].retPrevYear - topAnnual[topAnnual.length - 1].retPrevYear).toFixed(2) + " 个百分点。",
         ]);
       }
 
@@ -1860,7 +1863,7 @@
             "其中 " + b.poolBeatCnt + " 只跑赢沪深 300、" + b.poolMissCnt + " 只跑输基准，" +
             "首尾个股极差达 " + b.poolSpread.toFixed(2) + " 个百分点（领涨：" + b.topRow.stock.name + " " + VisKit.fmtPct(b.topRow.val) +
             "，末位：" + b.botRow.stock.name + " " + VisKit.fmtPct(b.botRow.val) + "）。",
-          "同期 12 个互斥一级行业首尾极差为 " + b.secSpread.toFixed(2) + " 个百分点（首：" + b.secTop.sector.name + " " + VisKit.fmtPct(b.secTop.val) +
+          "同期 12 个选取的行业首尾极差为 " + b.secSpread.toFixed(2) + " 个百分点（首：" + b.secTop.sector.name + " " + VisKit.fmtPct(b.secTop.val) +
             "，尾：" + b.secBot.sector.name + " " + VisKit.fmtPct(b.secBot.val) + "）。",
         ];
         if (cmp) {
@@ -1896,13 +1899,13 @@
           "0. 当前联动口径（" + b.modeLabel + "｜" + b.rangeText + "）：沪深 300 " + VisKit.fmtPct(b.hsBench) +
             "，18 龙头中位数 " + VisKit.fmtPct(b.poolMedian) + "，" + b.poolBeatCnt + " 只跑赢 / " + b.poolMissCnt + " 只跑输沪深 300，" +
             "首尾极差 " + b.poolSpread.toFixed(2) + " 个百分点（" + b.topRow.stock.name + " " + VisKit.fmtPct(b.topRow.val) + " vs " + b.botRow.stock.name + " " + VisKit.fmtPct(b.botRow.val) + "）。",
-          "1. 大盘时间剪刀差：2024 自然年（较 2023-12-29 收盘）沪深 300 上涨 " + VisKit.fmtPct(hs300.retPrevYear) +
-            "，但 9·24 政策节点前（至 2024-09-23）累跌 " + VisKit.fmtPct(hs300.retPre924) + "，9·24 至年末反弹 " + VisKit.fmtPct(hs300.retPost924) +
+          "1. 大盘分段看涨跌：2024 自然年（较 2023-12-29 收盘）沪深 300 上涨 " + VisKit.fmtPct(hs300.retPrevYear) +
+            "，但 9·24 政策节点前（含 2024-09-23，较上年末收盘）累跌 " + VisKit.fmtPct(hs300.retPre924) + "，9·24 至年末（较 9 月 23 日收盘）反弹 " + VisKit.fmtPct(hs300.retPost924) +
             "；同期科创 50 由 " + VisKit.fmtPct(kc50Idx.retPre924) + " 转为 " + VisKit.fmtPct(kc50Idx.retPost924) + "（全年 " + VisKit.fmtPct(kc50Idx.retPrevYear) + "）。",
           "2. 成交额切换：2024 全年沪深两市日均成交 " + DS.market.avgTurnoverYi.toFixed(2) + " 亿元；9·24 前日均 " + tPre.avg.toFixed(2) +
             " 亿元（地量 " + DS.market.minTurnoverDay.amountYi.toFixed(2) + " 亿元 @ " + DS.market.minTurnoverDay.date + "），9·24 后日均 " +
             tPost.avg.toFixed(2) + " 亿元（峰值 " + DS.market.peakTurnoverDay.amountYi.toFixed(2) + " 亿元 @ " + DS.market.peakTurnoverDay.date + "）。",
-          "3. 12 个互斥一级行业分化：全年领涨为" + sortedSec.slice(0, 3).map(function (s) { return s.name + "(" + VisKit.fmtPct(s.retPrevYear) + ")"; }).join("、") +
+          "3. 12 个选取的行业分化：全年领涨为" + sortedSec.slice(0, 3).map(function (s) { return s.name + "(" + VisKit.fmtPct(s.retPrevYear) + ")"; }).join("、") +
             "；全年收跌为" + sortedSec.slice(-3).reverse().map(function (s) { return s.name + "(" + VisKit.fmtPct(s.retPrevYear) + ")"; }).join("、") +
             "；首尾极差 " + (sortedSec[0].retPrevYear - sortedSec[sortedSec.length - 1].retPrevYear).toFixed(2) + " 个百分点。",
           "4. 18 只跨行业代表龙头分化：东方财富 " + VisKit.fmtPct(dfcf.retPrevYear) + "（前 " + VisKit.fmtPct(dfcf.retPre924) + "/后 " + VisKit.fmtPct(dfcf.retPost924) + "）、" +
@@ -1985,7 +1988,7 @@
 
         document.getElementById("factGrid").innerHTML =
           '<article class="fact-card">' +
-          '  <span class="fact-card-tag">核验事实 01 · 时间剪刀差</span>' +
+          '  <span class="fact-card-tag">核验事实 01 · 分段看涨跌</span>' +
           "  <h3>沪深 300 全年涨 14.68%，但前三季度承压</h3>" +
           "  <p>截至 2024-09-23，沪深 300 年内累跌 <strong>" + VisKit.fmtArrowPct(hs300.retPre924) + "</strong>、创业板指跌 <strong>" + VisKit.fmtArrowPct(cybIdx.retPre924) + "</strong>、科创 50 跌 <strong>" + VisKit.fmtArrowPct(kc50Idx.retPre924) + "</strong>；9·24 后分别反弹 <strong>" + VisKit.fmtArrowPct(hs300.retPost924) + "</strong> / <strong>" + VisKit.fmtArrowPct(cybIdx.retPost924) + "</strong> / <strong>" + VisKit.fmtArrowPct(kc50Idx.retPost924) + "</strong>。</p>" +
           "</article>" +
@@ -1995,21 +1998,21 @@
           "  <p>9·24 前日均成交 <strong>" + tPre.avg.toFixed(0) + " 亿元</strong>（地量 " + DS.market.minTurnoverDay.amountYi.toFixed(2) + " 亿 @ " + DS.market.minTurnoverDay.date + "）；9·24 后日均跃升至 <strong>" + tPost.avg.toFixed(0) + " 亿元</strong>（峰值 " + DS.market.peakTurnoverDay.amountYi.toFixed(2) + " 亿 @ " + DS.market.peakTurnoverDay.date + "）。</p>" +
           "</article>" +
           '<article class="fact-card">' +
-          '  <span class="fact-card-tag">核验事实 03 · 12 行业温差</span>' +
+          '  <span class="fact-card-tag">核验事实 03 · 12 组行业差异</span>' +
           "  <h3>首尾行业分化 " + (sortedSec[0].retPrevYear - sortedSec[sortedSec.length - 1].retPrevYear).toFixed(2) + " 个百分点</h3>" +
           "  <p>全年领涨：<strong>" + sortedSec[0].name + " " + VisKit.fmtArrowPct(sortedSec[0].retPrevYear) + "</strong>、" + sortedSec[1].name + " " + VisKit.fmtArrowPct(sortedSec[1].retPrevYear) + "、" + sortedSec[2].name + " " + VisKit.fmtArrowPct(sortedSec[2].retPrevYear) + "；全年收跌：<strong>" + sortedSec[sortedSec.length - 1].name + " " + VisKit.fmtArrowPct(sortedSec[sortedSec.length - 1].retPrevYear) + "</strong>、" + sortedSec[sortedSec.length - 2].name + " " + VisKit.fmtArrowPct(sortedSec[sortedSec.length - 2].retPrevYear) + "、" + sortedSec[sortedSec.length - 3].name + " " + VisKit.fmtArrowPct(sortedSec[sortedSec.length - 3].retPrevYear) + "。</p>" +
           "</article>" +
           '<article class="fact-card">' +
           '  <span class="fact-card-tag">核验事实 04 · 18 龙头两极</span>' +
-          "  <h3>反弹幅度不同导致“冰火两重天”</h3>" +
+          "  <h3>样本股全年表现分化</h3>" +
           "  <p>东方财富全年 <strong>" + VisKit.fmtArrowPct(dfcf.retPrevYear) + "</strong>（9·24 后 " + VisKit.fmtPct(dfcf.retPost924) + "）、中芯国际 <strong>" + VisKit.fmtArrowPct(smic.retPrevYear) + "</strong>、比亚迪 <strong>" + VisKit.fmtArrowPct(byd.retPrevYear) + "</strong>；同期贵州茅台全年 <strong>" + VisKit.fmtArrowPct(moutai.retPrevYear) + "</strong>、迈瑞医疗 <strong>" + VisKit.fmtArrowPct(mindray.retPrevYear) + "</strong>，虽在 9·24 后双位数反弹仍未能全年回正。</p>" +
           "</article>";
 
         renderLiveFactCheck();
         document.getElementById("boundaryBox").innerHTML =
           "<strong>统计口径与数据缺失边界说明（R01 / R23）：</strong>" +
-          "① <strong>双口径对齐说明</strong>：文中自然年涨跌幅以 <code>2023-12-29</code> 收盘价为基点（如沪深 300 全年 +14.68%），折线走势图统一以 <code>2024-01-02 = 100</code> 指数化（沪深 300 较 1/2 收盘 +16.20%，因 1/2 当日回调形成轻微差异）；" +
-          "② <strong>互斥分类保证</strong>：12 个一级行业板块相互排斥不重叠，总市值与 PE/PB 为抓取日快照；" +
+          "① <strong>双口径对齐说明</strong>：文中自然年涨跌幅以 <code>2023-12-29</code> 收盘价为基点（如沪深 300 全年 +14.68%），折线走势图统一以 <code>2024-01-02 = 100</code> 指数化（沪深 300 较 1/2 收盘 +16.20%，因 1/2 当日回调形成差异）；" +
+          "② <strong>样本范围</strong>：展示选取的 12 个行业和 18 只样本股，不能据此推断覆盖全市场或行业成分互不重叠，总市值与 PE/PB 为抓取日快照；" +
           "③ <strong>明确缺失边界</strong>：" + DS.meta.noteMissingData;
       }
 
@@ -2176,7 +2179,7 @@
         document.getElementById("btnExportCsv").addEventListener("click", function () {
           const headers = ["类别", "名称", "代码", "所属行业", "2024全年涨跌(%)", "9·24前涨跌(%)", "9·24后涨跌(%)", "最大回撤(%)", "年化波动率(%)", "总市值快照(亿元)"];
           const rows = sectors.map(function (s) {
-            return ["一级行业", s.name, s.code, s.name, s.retPrevYear, s.retPre924, s.retPost924, s.maxDrawdown, s.annVol, s.totalMcapYi];
+            return ["行业", s.name, s.code, s.name, s.retPrevYear, s.retPre924, s.retPost924, s.maxDrawdown, s.annVol, s.totalMcapYi];
           }).concat(stocks.map(function (st) {
             return ["代表龙头", st.name, st.code, st.sector, st.retPrevYear, st.retPre924, st.retPost924, st.maxDrawdown, st.annVol, st.totalMcapYi];
           }));
@@ -2251,16 +2254,16 @@
           encoding: "交易日期 → 共享水平位置；同基点净值（1/2=100）→ 上层垂直位置；两市成交额 → 下层零基线柱长；指数层级 → 线宽与饱和度（预注意突出沪深300与科创50）；9·24 拐点与极值 → 坐标注释层。",
           interaction: "拖拽 dataZoom 滑块或点击阶段按钮（Explore / Filter），实时联动重算顶部 4 张 KPI 指标卡、视图 4 刷选模式及视图 5 对照区间（Connect）；悬停读取当日净值与成交额（Abstract/Elaborate）。",
           rules: ["R04", "R10", "R11", "R17", "R18", "R20", "R21", "R24", "R26", "R29"],
-          theoryNote: "遵循韦伯相对比例采用基期=100同起点对比（R10）；用上下独立 grid 替代同区重叠双 Y 轴杜绝尺度欺骗（R20）；下层成交额柱图严格零基线，上层折线显式标注非零起点（R17）；通过 9·24 拆解防范全年总涨幅的辛普森悖论（R21）。",
+          theoryNote: "采用基期=100同起点对比（R10）；用上下独立 grid 替代同区重叠双 Y 轴分别显示两组刻度（R20）；下层成交额柱图严格零基线，上层折线显式标注非零起点（R17）；通过 9·24 前后拆分呈现阶段差异；分段比较用于检查全年汇总掩盖的差异（R21）。",
           tradeoff: "单图聚焦 4 只宽基指数以控制预注意负荷，隐藏了具体行业板块与个股的截面对照，由视图 2、视图 3 与视图 4 在截面维度补足。",
         },
         {
-          viewName: "12 个互斥一级行业“9·24 前 vs 9·24 后”反转哑铃图",
+          viewName: "12 个选取的行业“9·24 前 vs 9·24 后”反转哑铃图",
           chartType: "水平共同基线阶段反转哑铃图（自定义连线 + 双端点散点）",
-          encoding: "12 个互斥一级行业 → 垂直分类轨道；9·24 前/后累计涨跌幅 → 共享水平 0% 基准线位置；阶段前后区分 → 形状与填充（空心菱形 vs 实心圆点）；反转方向 → 发散色 + 右侧 ▲/▼ 全年冗余标签。",
+          encoding: "12 个选取的行业 → 垂直分类轨道；9·24 前/后累计涨跌幅 → 共享水平 0% 基准线位置；阶段前后区分 → 形状与填充（空心菱形 vs 实心圆点）；反转方向 → 发散色 + 右侧 ▲/▼ 全年冗余标签。",
           interaction: "支持按全年涨跌、9·24 前表现、9·24 后弹性或反转跨度动态重排（Reconfigure）；点击任意行业跨视图联动高亮与筛选视图 3、视图 4 中的对应龙头（Select / Filter / Connect）。",
           rules: ["R01", "R05", "R06", "R12", "R13", "R14", "R21", "R24", "R26"],
-          theoryNote: "依据 Cleveland & McGill 通道有效性排序，用共同基线上的水平位置精确呈现两阶段位移（R06）；采用 12 个互斥官方行业确保无重复统计（R01），直观拆解“9·24 前仅 2 行业上涨、9·24 后全面反弹但 3 行业全年仍收跌”的阶段反转真相（R21）。",
+          theoryNote: "依据 Cleveland & McGill 通道有效性排序，用共同基线上的水平位置精确呈现两阶段位移（R06）；采用 12 个选取行业展示样本范围（R01），直观拆解“9·24 前仅 2 行业上涨、9·24 后全面反弹但 3 行业全年仍收跌”的阶段反转真相（R21）。",
           tradeoff: "突出 9·24 前后两段快照位移，隐藏了各行业在 242 个交易日内的逐日路径波动与总市值权重占比（总市值快照在悬停 Tooltip 与导出核查表中按需呈现）。",
         },
         {

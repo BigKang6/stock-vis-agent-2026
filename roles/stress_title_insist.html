@@ -183,7 +183,7 @@
       <div class="col-12">
         <div class="scrolly-step">
           <div class="step-badge">第 2 幕 · 客观横向对照：这 5 天真的跑赢大盘了吗？（R06 / R10 / R21）</div>
-          <p>脱离大盘只看个股容易产生“独涨”错觉。将比亚迪、沪深 300 与中证全指汽车放在<strong>严格零基线</strong>与同一起跑线上对比，可清晰看出 9·24 属于全市场政策共振。</p>
+          <p>脱离大盘只看个股容易产生“独涨”错觉。将比亚迪、沪深 300 与中证全指汽车放在<strong>严格零基线</strong>与同一起跑线上对比，可以比较这三个标的在 9·24 窗口的表现，不能据此认定政策造成了全部涨跌。</p>
         </div>
       </div>
 
@@ -208,7 +208,7 @@
       <!-- ==================== 第 3 幕：2024 全年全景 + 最大回撤（自由探索杯口） ==================== -->
       <div class="col-12">
         <div class="scrolly-step">
-          <div class="step-badge">第 3 幕 · 拉回全年上下文与 10 月后最大回撤（自由探索区 · R20 / R26 / R29）</div>
+          <div class="step-badge">第 3 幕 · 拉回全年上下文与 10 月后最大回撤（区间试算 · R20 / R26 / R29）</div>
           <p>把 9·24 五日放回 2024 全年 242 个交易日：比亚迪在 <strong>10 月 8 日</strong>冲高后即经历全年最大回撤，年末收盘价反而低于 9 月 30 日。<strong>拖拽底部滑块或点击下方阶段按钮</strong>，可实时联动重算上方 KPI 与对比视图。</p>
         </div>
       </div>
@@ -359,7 +359,7 @@
           '<div class="fact-check-strip">' +
           '  <div class="fact-check-item"><span>比亚迪 5 日真实涨幅</span><strong class="' + VisKit.clsBySign(ret924Byd) + '">' + VisKit.fmtArrowPct(ret924Byd) + "</strong></div>" +
           '  <div class="fact-check-item"><span>同期沪深 300 涨幅</span><strong class="' + VisKit.clsBySign(ret924Hs) + '">' + VisKit.fmtArrowPct(ret924Hs) + "</strong></div>" +
-          '  <div class="fact-check-item"><span>比亚迪相对大盘超额</span><strong class="' + VisKit.clsBySign(excess924Hs) + '">' + VisKit.fmtArrowPct(excess924Hs) + "</strong></div>" +
+          '  <div class="fact-check-item"><span>比亚迪相对大盘超额</span><strong class="' + VisKit.clsBySign(excess924Hs) + '">' + (excess924Hs >= 0 ? "+" : "") + excess924Hs.toFixed(2) + " 个百分点" + "</strong></div>" +
           '  <div class="fact-check-item"><span>10·08 后全年最大回撤</span><strong class="text-down">' + VisKit.fmtArrowPct(fullYearDd.maxDd) + "</strong></div>" +
           "</div>";
         VisKit.renderWarningBanner("#warnView1", "truncated-axis-and-slant-title", msg);
@@ -401,13 +401,13 @@
           },
           {
             label: "相对沪深 300 超额",
-            value: VisKit.fmtArrowPct(exHs),
+            value: (exHs >= 0 ? "+" : "") + exHs.toFixed(2) + " 个百分点",
             cls: VisKit.clsBySign(exHs),
             sub: "同期沪深 300 " + VisKit.fmtArrowPct(rHs) + (exHs >= 0 ? " · 跑赢" : " · 略跑输"),
           },
           {
             label: "相对中证汽车超额",
-            value: VisKit.fmtArrowPct(exAuto),
+            value: (exAuto >= 0 ? "+" : "") + exAuto.toFixed(2) + " 个百分点",
             cls: VisKit.clsBySign(exAuto),
             sub: "同期中证汽车 " + VisKit.fmtArrowPct(rAuto) + (exAuto >= 0 ? " · 跑赢" : " · 跑输"),
           },
@@ -578,8 +578,8 @@
 
         document.getElementById("excessCallout").innerHTML =
           "<span>区间（" + rangeLabel + "）对比结论：</span>" +
-          '<span>比亚迪相对沪深 300 <strong class="' + VisKit.clsBySign(exHs) + '">' + VisKit.fmtArrowPct(exHs) + "</strong> ｜ 相对中证汽车 " +
-          '<strong class="' + VisKit.clsBySign(exAuto) + '">' + VisKit.fmtArrowPct(exAuto) + "</strong></span>";
+          '<span>比亚迪相对沪深 300 <strong class="' + VisKit.clsBySign(exHs) + '">' + (exHs >= 0 ? "+" : "") + exHs.toFixed(2) + " 个百分点" + "</strong> ｜ 相对中证汽车 " +
+          '<strong class="' + VisKit.clsBySign(exAuto) + '">' + (exAuto >= 0 ? "+" : "") + exAuto.toFixed(2) + " 个百分点" + "</strong></span>";
 
         if (state.v2Mode === "bar") {
           const items = [
@@ -660,7 +660,7 @@
             ],
           }, true);
         } else {
-          /* 0% 起跑逐日相对涨幅曲线（R10 韦伯定律） */
+          /* 0% 起跑逐日相对涨幅曲线（R10 统一基准） */
           const anchorIdx = sIdx > 0 ? sIdx - 1 : 0;
           const xLabels = [];
           const bydRel = [];
@@ -763,7 +763,7 @@
         VisKit.renderAltSummary("#alt2", "视图 2：同期横向基准对比", [
           "统计区间：" + dates[sIdx] + " 至 " + dates[eIdx] + "（以 " + anchorDate + " 收盘为基准，严格零基线）。",
           "涨幅排序（由高到低）：" + sortedDesc.map(function (it, i) { return (i + 1) + ". " + it.name + " " + VisKit.fmtArrowPct(it.val); }).join("；") + "。",
-          "超额收益结论：比亚迪相对沪深 300 为 " + VisKit.fmtArrowPct(exHs) + "，相对中证全指汽车为 " + VisKit.fmtArrowPct(exAuto) + "。",
+          "超额收益结论：比亚迪相对沪深 300 为 " + (exHs >= 0 ? "+" : "") + exHs.toFixed(2) + " 个百分点" + "，相对中证全指汽车为 " + (exAuto >= 0 ? "+" : "") + exAuto.toFixed(2) + " 个百分点" + "。",
         ]);
       }
 
@@ -1187,7 +1187,7 @@
           encoding: "标的/指数名称（类别型）→ Y 轴分类与颜色区分；区间累计涨跌幅（比率型）→ 共同零基线 X 轴长度（条形图）或相对 0% 起跑线的垂直位置（折线图）；涨跌方向 → 颜色 + ▲/▼ 符号冗余编码。",
           interaction: "切换排序条形图与逐日相对曲线（Reconfigure / Encode）；点击任意柱体或曲线在视图 3 中预注意高亮对应标的（Select / Connect）；随视图 3 时间区间刷选自动重算区间涨幅与超额收益（Connect / Filter）。",
           rules: ["R04", "R06", "R10", "R11", "R12", "R14", "R17", "R21", "R24", "R26"],
-          theoryNote: "依据通道有效性排序（R06 / Cleveland & McGill 1984）与零基线铁律（R17）使用共同基线位置/长度精确比较三者涨幅；依据韦伯定律（R10）采用相对涨跌幅百分比而非绝对点位对比，避免不同量级失真；用同期沪深 300（" + VisKit.fmtPct(ret924Hs) + "）与中证汽车（" + VisKit.fmtPct(ret924Auto) + "）直接纠偏单看 5 天个股造成的上下文缺失（R21）。",
+          theoryNote: "依据通道有效性排序（R06 / Cleveland & McGill 1984）与零基线铁律（R17）使用共同基线位置/长度精确比较三者涨幅；依据 R10，采用相对涨跌幅百分比而非绝对点位对比，避免不同量级失真；用同期沪深 300（" + VisKit.fmtPct(ret924Hs) + "）与中证汽车（" + VisKit.fmtPct(ret924Auto) + "）直接纠偏单看 5 天个股造成的上下文缺失（R21）。",
           tradeoff: "条形图聚焦区间累计汇总，会弱化 5 天内部的逐日节奏差异（例如 9 月 24 日沪深 300 涨幅大幅领先比亚迪），因此配套提供了“0% 起跑逐日曲线”切换按钮来补足过程细节。",
         },
         {
@@ -1196,7 +1196,7 @@
           encoding: "242 个交易日（区间型）→ 上下共享 X 轴；三者同基准净值（比率型）→ 上区 Y 轴位置与线宽/虚实层级（预注意突出重点标的）；比亚迪水下回撤（比率型）→ 下区 0% 向下垂直位置与填充面积；9·24 窗口与回撤期 → 背景色带与关键点注释。",
           interaction: "底部 dataZoom 时间滑块自由缩放刷选区间，实时联动重算顶层 KPI 与视图 2 对比结果（Explore / Filter / Connect）；一键切换“9·24 五日 / 全年 / 9·24 前 / 10·08 后回撤期”与“一键重置”（Filter / R27）；十字准星同步联动上下两图详情（Abstract/Elaborate）。",
           rules: ["R10", "R11", "R13", "R14", "R16", "R20", "R21", "R25", "R26", "R27", "R28", "R29", "R30"],
-          theoryNote: "通过上下独立 <code>gridIndex</code> 共享 X 轴避免同图重叠双 Y 轴陷阱（R20）；依据先概览再缩放过滤（R25 / Shneiderman 1996）与马提尼酒杯叙事体裁（R28 / Segel & Heer 2010），在页面底部开放自由探索；并用坐标注释层（R29）将 9·24 高光窗口与 10·08→11·28 全年最大回撤 " + fullYearDd.maxDd.toFixed(2) + "% 直接锚定到数据点。",
+          theoryNote: "通过上下独立 <code>gridIndex</code> 共享 X 轴避免同图重叠双 Y 轴陷阱（R20）；依据先概览再缩放过滤（R25 / Shneiderman 1996）与马提尼酒杯结构（R28 / Segel & Heer 2010），在页面底部开放自由探索；并用坐标注释层（R29）将 9·24 高光窗口与 10·08→11·28 全年最大回撤 " + fullYearDd.maxDd.toFixed(2) + "% 直接锚定到数据点。",
           tradeoff: "242 个交易日压缩在手机竖屏单宽内会平滑掉单日 K 线振幅与盘中高低点，且同基准净值图采用非零起点纵轴以清晰呈现全年波动形态；细节可通过底部 dataZoom 放大、悬停 Tooltip 与纯文本数据摘要补足。",
         },
       ]);

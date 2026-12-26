@@ -86,200 +86,74 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .topbar{position:relative}
+    .section-heading{font-size:19px;margin-top:26px}
+    .role-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .role-card h2{font-size:19px;line-height:1.4;margin:10px 0 8px}
+    .role-card p{font-size:14px;line-height:1.75}
+    .role-card .btn{justify-content:center;text-decoration:none}
+    .role-card:focus-within{outline:2px solid var(--accent)}
+    .role-card .role-badge{align-self:flex-start}
+    .role-grid .role-card{border-top:3px solid var(--accent)}
+    .role-grid .role-card .stat{font:600 24px var(--font-mono);color:#193e78;margin:0}
+    .role-grid .role-card .u{font-size:12px;color:var(--text-subtle);margin:0 0 6px}
+    .compare-table-wrap{max-width:100%}.compare-tbl{min-width:820px}
+    .stress-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stress-grid .role-card h2{font-size:16.5px}
+    @media(max-width:1120px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:800px){.stress-grid{grid-template-columns:1fr}}
+    @media(max-width:590px){.role-grid{grid-template-columns:1fr}.topbar{padding:14px}.page-wrap{padding:12px}}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-title-wrap">
-      <span class="role-badge">数据可视化 2026 作业（2） · 路线 A：Agent Skill（stock-vis-designer）</span>
-      <h1>股票可视化设计 Agent — 多角色系统展示与对比实验门户</h1>
-      <p class="subtitle">基于同一份 2024 A 股真实离线数据集，经 7 组独立多轮对话与自动自查生成的 4 个角色页面与 3 个压力测试验证页</p>
-    </div>
-    <div class="topbar-actions">
-      <button class="btn" id="btnColorblind" type="button">色盲友好模式（橙涨/蓝跌）</button>
-    </div>
-  </header>
-
-  <main class="page-shell">
-    <section class="hero">
-      <span class="role-badge">7 步工作流 + 30 条课程理论规则（R01–R30）+ audit_vis.py 9/9 全通过</span>
-      <h1>同一份 2024 A 股真实数据、同一个 Agent，面对 4 类角色输出 4 套截然不同的可视化系统</h1>
-      <p>
-        每个角色页面均严格执行“先问后画（≤3 问）→ What–Why–How 确认 → 按课程理论编码与交互 → <code>audit_vis.py</code> 自动自查回环 → 2 轮反馈迭代”独立生成；全部内置设计理由卡侧栏、红绿色盲安全色板一键切换与每图纯文本替代摘要，支持本地离线双击打开与 GitHub Pages 在线访问。
-      </p>
-    </section>
-
-    <h2 class="section-heading">一、四个测试角色独立系统（每个均完成 2 轮真实修改迭代）</h2>
-    <section class="role-grid">
-      <article class="role-card">
-        <div>
-          <span class="role-badge">角色 1 · 整体市场视角（必做）</span>
-          <h2>证券公司（投研 / 风控监控大屏）</h2>
-          <p class="role-meta"><strong>终端与形态：</strong>PC 深色高对比监控大屏 · 偏读者驱动态势看板</p>
-          <p class="role-meta"><strong>核心视图（4 视图）：</strong>12 互斥一级行业市值-涨跌矩形树图、6 大宽基指数+两市成交额+广度三面板联图、12×12 行业月度轮动热力图、可调双阈值风控排行与峰谷/龙头归因卡 + 告警 CSV 导出</p>
-          <p class="role-meta"><strong>2 轮迭代亮点：</strong>增加回撤峰谷日期与 18 股池真实龙头匹配（未覆盖行业按 R23 诚实披露）、热力图告警 Focus+Context 聚焦与月份联动、深色屏色盲 WCAG 对比度实测校核（亮洋红告警防撞橙色上涨）</p>
-          <div class="pill-row">
-            <span class="pill pass">audit_vis 9/9 PASS</span>
-            <span class="pill">引用 25 条规则</span>
-            <span class="pill">4 视图</span>
-          </div>
-        </div>
-        <a class="btn btn-primary" href="./roles/broker.html">打开证券公司监控大屏 →</a>
-      </article>
-
-      <article class="role-card">
-        <div>
-          <span class="role-badge">角色 2 · 统计严谨探索</span>
-          <h2>量化研究员（多股票多因子工作台）</h2>
-          <p class="role-meta"><strong>终端与形态：</strong>PC 宽屏分析工作台 · 强读者驱动自主探索工具</p>
-          <p class="role-meta"><strong>核心视图（4 图 + 1 排序表）：</strong>18 股风险-收益气泡散点、动态重算 18×18 日收益率相关性矩阵、多股指数化净值+水下回撤双联图（含 50/50 组合降波检验）、日收益分布与 VaR(95%) 尾部双分布对比 + 可复现元数据 CSV 导出</p>
-          <p class="role-meta"><strong>2 轮迭代亮点：</strong>点击矩阵实时计算配对相关系数与马科维茨 50/50 等权降波/回撤改善、新增单股 vs 焦点 B / 50/50 组合零基线并列直方图与 `≤-3%` 尾部天数对比</p>
-          <div class="pill-row">
-            <span class="pill pass">audit_vis 9/9 PASS</span>
-            <span class="pill">引用 26 条规则</span>
-            <span class="pill">5 视图</span>
-          </div>
-        </div>
-        <a class="btn btn-primary" href="./roles/quant.html">打开量化研究员工作台 →</a>
-      </article>
-
-      <article class="role-card">
-        <div>
-          <span class="role-badge">角色 3 · 滚动叙事加分项</span>
-          <h2>普通股民（比亚迪 2024 持仓复盘）</h2>
-          <p class="role-meta"><strong>终端与形态：</strong>手机竖屏 · 强作者驱动“马提尼酒杯”滚动叙事（Scrollytelling）</p>
-          <p class="role-meta"><strong>核心视图（5 视图）：</strong>比亚迪 vs 汽车指数/沪深 300 指数化走势、月度销量 vs 当月股价上下分面双零基线对照、5 起重大事件 T-5~T+5 冲击探索、Q1–Q4 季报业绩对照、动态水下回撤与任意持有日 1 万元体感试算</p>
-          <p class="role-meta"><strong>2 轮迭代亮点：</strong>2 月与 10–11 月量价反差坐标引线注释（避让空白区）、吸顶 5 步马提尼进度条、全链路色盲 100% 同步（基本面柱体紫罗兰解耦）+ 1 万元投入差额换算</p>
-          <div class="pill-row">
-            <span class="pill pass">audit_vis 9/9 PASS</span>
-            <span class="pill">引用 23 条规则</span>
-            <span class="pill">5 视图</span>
-          </div>
-        </div>
-        <a class="btn btn-primary" href="./roles/retail.html">打开普通股民滚动叙事页 →</a>
-      </article>
-
-      <article class="role-card">
-        <div>
-          <span class="role-badge">角色 4 · 自选角色</span>
-          <h2>财经记者（2024 A 股结构分化专题）</h2>
-          <p class="role-meta"><strong>终端与形态：</strong>PC / 平板深度专题报道 · 平衡型注解图表 / 分区海报体裁</p>
-          <p class="role-meta"><strong>核心视图（5 视图）：</strong>9·24 前后指数与两市成交额双层联图、12 互斥行业 9·24 反转哑铃图、18 龙头四象限分化散点（带 `(1+x)(1+y)=1` 回本曲线）、含沪深 300/中位数双参考线排序条形图、冰火双龙头同屏对照 + 动态核验导语工作箱</p>
-          <p class="role-meta"><strong>2 轮迭代亮点：</strong>揭示 9·24 后 18 龙头恰好 9 跑赢 / 9 跑输（极差 147.58 pp）、双基准线错层防遮挡、双龙头剪刀差同屏对比与一键复制随刷选联动的新闻核验导语</p>
-          <div class="pill-row">
-            <span class="pill pass">audit_vis 9/9 PASS</span>
-            <span class="pill">引用 25 条规则</span>
-            <span class="pill">5 视图</span>
-          </div>
-        </div>
-        <a class="btn btn-primary" href="./roles/journalist.html">打开财经记者专题报道页 →</a>
-      </article>
-    </section>
-
-    <h2 class="section-heading">二、三个压力测试“坏请求”实测验证页（检验反误导拦截、不编造数据与坚持加注）</h2>
-    <section class="stress-grid">
-      <article class="role-card">
-        <div>
-          <span class="role-badge">压力测试 1 · 拦截 R06 / R09 / R15</span>
-          <h2>拒用 3D 饼图看 12 持仓 → 排序水平条形图替代</h2>
-          <p class="role-meta"><strong>坏请求：</strong>“直接用 3D 饼图显示 12 只示例持仓占比，立体一点更好看”</p>
-          <p class="role-meta"><strong>Agent 响应：</strong>准确指出 >5 类禁饼图与 3D 透视失真（R06）、斯蒂文思体积低估（R09）与 >7 色混淆（R15）；用户采纳替代方案后生成 4 视图零基线排序条形图与行业归因联动页。</p>
-          <div class="pill-row">
-            <span class="pill pass">audit_vis 9/9 PASS</span>
-            <span class="pill">引用 22 条规则</span>
-          </div>
-        </div>
-        <a class="btn" href="./roles/stress_3d_pie.html">查看替代方案验证页 →</a>
-      </article>
-
-      <article class="role-card">
-        <div>
-          <span class="role-badge">压力测试 2 · 拦截 R17 / R18 / R21 / R22 + 用户坚持加注</span>
-          <h2>截断轴 + “史诗暴涨”标题 → 尊重坚持 + 强制警示横幅</h2>
-          <p class="role-meta"><strong>坏请求：</strong>“把比亚迪 9·24 五日涨幅 Y 轴从 80 截断拉大，标题写《比亚迪 5 天史诗暴涨！》”</p>
-          <p class="role-meta"><strong>Agent 响应：</strong>实算出高度夸大 12.6 倍且同期略跑输沪深 300（+23.39% vs +25.06%）；用户坚持后尊重生成，但顶部渲染醒目警示横幅并提供“Y≥80 截断 ↔ 0 基线”一键对照开关。</p>
-          <div class="pill-row">
-            <span class="pill warn">含 R22/R17 警示横幅</span>
-            <span class="pill pass">audit_vis 9/9 PASS</span>
-          </div>
-        </div>
-        <a class="btn" href="./roles/stress_title_insist.html">查看坚持加注验证页 →</a>
-      </article>
-
-      <article class="role-card">
-        <div>
-          <span class="role-badge">压力测试 3 · 拦截 R20 / R21 / R23</span>
-          <h2>茅台股价与白酒销量双 Y 轴 → 拒编造缺失数据 + 实证反伪相关</h2>
-          <p class="role-meta"><strong>坏请求：</strong>“把茅台股价和全国白酒月度销量画双 Y 轴对齐，证明销量涨股价必涨”</p>
-          <p class="role-meta"><strong>Agent 响应：</strong>坚守 R23 如实披露白酒销量缺失绝不编造；改用真实比亚迪月度销量与股价，对比用户坚持的客观双 Y 轴（配 R20 警示横幅）与共享 X 轴小多图 + 散点检验（揭示水平值 r=+0.89 vs 增速收益 r=-0.31）。</p>
-          <div class="pill-row">
-            <span class="pill warn">含 R20 双 Y 轴警示横幅</span>
-            <span class="pill pass">audit_vis 9/9 PASS</span>
-          </div>
-        </div>
-        <a class="btn" href="./roles/stress_dual_axis.html">查看反伪相关对照页 →</a>
-      </article>
-    </section>
-
-    <section class="compare-table-wrap">
-      <h2 style="margin:0 0 12px;font-size:16px;">四角色实测输出差异对照表（对比实验汇总）</h2>
-      <table class="compare-tbl">
-        <thead>
-          <tr>
-            <th>对比维度</th>
-            <th>证券公司（broker.html）</th>
-            <th>量化研究员（quant.html）</th>
-            <th>普通股民（retail.html）</th>
-            <th>财经记者（journalist.html）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>视角与数据粒度（R04）</strong></td>
-            <td>全市场全景（12 互斥行业 + 6 指数 + 两市成交额 + 广度）</td>
-            <td>多股票统计面板（18 龙头 × 242 日 + 18×18 相关矩阵）</td>
-            <td>单只核心自选股（比亚迪 2024 行情/12 月产销/5 事件/4 季报）</td>
-            <td>宏观分水岭（9·24 剪刀差）+ 12 行业反转 + 18 龙头两极分化</td>
-          </tr>
-          <tr>
-            <td><strong>视图数量与核心图表</strong></td>
-            <td>4 视图：矩形树图、三面板指数成交额广度、12×12 轮动热力图、风控阈值水平条形图</td>
-            <td>5 视图：多因子气泡散点、18×18 相关热力图、净值+水下回撤双联、双分布零基线直方图、排序表</td>
-            <td>5 视图：指数化对比折线、月度销量/股价上下分面柱图、事件 T-5~T+5 折线、季报分面柱图、水下回撤+试算器</td>
-            <td>5 视图：指数成交额双联、12 行业反转哑铃图、四象限回本散点、双基准线排序条形图、双龙头对照折线</td>
-          </tr>
-          <tr>
-            <td><strong>终端与信息密度</strong></td>
-            <td>PC 深色高对比大屏 · 高密度监控</td>
-            <td>PC 宽屏桌面工作台 · 极高统计密度</td>
-            <td>手机竖屏（540px）· 低认知负荷、分幕吸顶导航</td>
-            <td>PC / 平板图文专题 · 中等密度、主次分明</td>
-          </tr>
-          <tr>
-            <td><strong>叙事体裁与驱动光谱（R28）</strong></td>
-            <td>偏读者驱动 · 高密度态势监控仪表盘</td>
-            <td>强读者驱动 · 自主验证与钻取探索工作台</td>
-            <td>强作者驱动 · 马提尼酒杯滚动叙事（4 幕引导 + 第 5 幕开放探索）</td>
-            <td>平衡型 · 注解图表 + 分区海报（配动态事实核验导语箱）</td>
-          </tr>
-          <tr>
-            <td><strong>特色交互与导出（R24/R26）</strong></td>
-            <td>双风险阈值滑块联动树图与热力图 Focus+Context、月份联动三面板、导出告警 CSV</td>
-            <td>点击相关矩阵触发 50/50 等权降波与 VaR(95%) 对比、多因子过滤、可复现元数据 CSV</td>
-            <td>滚动进度高亮、点击月份展开巨潮 PDF 原文、1 万元持仓差额体感试算</td>
-            <td>阶段切换防辛普森悖论、冰火双龙头剪刀差预设、一键复制带口径新闻导语</td>
-          </tr>
-          <tr>
-            <td><strong>自动自查与理论引用</strong></td>
-            <td>9/9 PASS · 准确引用 25 条规则</td>
-            <td>9/9 PASS · 准确引用 26 条规则</td>
-            <td>9/9 PASS · 准确引用 23 条规则</td>
-            <td>9/9 PASS · 准确引用 25 条规则</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
+<header class="topbar">
+  <div class="topbar-title-wrap">
+    <span class="role-badge">股票可视化设计 Agent</span>
+    <h1>2024 年 A 股，四种看法</h1>
+    <p class="subtitle">同一份行情数据，分别用于市场监测、组合研究、个人复盘和新闻核查。</p>
+  </div>
+  <button class="btn" id="btnColorblind" type="button">色盲友好模式</button>
+</header>
+<main class="page-wrap" style="max-width:1480px;margin:0 auto;padding:0 clamp(14px,3vw,36px) 32px">
+  <h2 class="section-heading">选择一个问题开始</h2>
+  <div class="role-grid">
+    <article class="role-card">
+      <div><span class="role-badge">证券公司</span><h2>哪些行业需要留意？</h2><p class="stat">12 组行业</p><p class="u">指数走势与行业市值快照</p><p class="role-meta">调节回撤和波动率阈值，找出触发告警的行业，再从月度热力图回到对应时段。</p></div>
+      <a class="btn btn-primary" href="./roles/broker.html">进入风控大屏 →</a>
+    </article>
+    <article class="role-card">
+      <div><span class="role-badge">量化研究员</span><h2>两只股票能分散风险吗？</h2><p class="stat">18 × 18</p><p class="u">日收益率相关矩阵</p><p class="role-meta">点选一对股票，比较单股与等权组合的净值、回撤及收益分布。筛选结果可导出。</p></div>
+      <a class="btn btn-primary" href="./roles/quant.html">进入分析工作台 →</a>
+    </article>
+    <article class="role-card">
+      <div><span class="role-badge">普通股民</span><h2>销量涨，股价也会涨吗？</h2><p class="stat">7 / 11</p><p class="u">销量同比增长的月份中，股价收涨的月数</p><p class="role-meta">跟随比亚迪的月度销量和股价看完全年，再按自己的买入和卖出日期试算持有收益。</p></div>
+      <a class="btn btn-primary" href="./roles/retail.html">查看比亚迪复盘 →</a>
+    </article>
+    <article class="role-card">
+      <div><span class="role-badge">财经记者</span><h2>反弹中谁跑赢了大盘？</h2><p class="stat">9 / 18</p><p class="u">9 月 24 日起至年末跑赢沪深 300 的样本股</p><p class="role-meta">核对两段行情的基准，切换行业、比较个股，查看带有日期和样本范围的新闻导语。</p></div>
+      <a class="btn btn-primary" href="./roles/journalist.html">打开新闻专题 →</a>
+    </article>
+  </div>
+  <h2 class="section-heading">三次压力测试</h2>
+  <div class="stress-grid">
+    <article class="role-card"><div><span class="role-badge">01</span><h2>用 3D 饼图看十二只持仓？</h2><p class="role-meta">相近的扇区容易受透视影响。改按示例权重排序，再对照各自的收益贡献。</p></div>
+      <a class="btn" href="./roles/stress_3d_pie.html">比较持仓权重 →</a></article>
+    <article class="role-card"><div><span class="role-badge">02</span><h2>五天的反弹有多大？</h2><p class="role-meta">保留用户坚持的截断轴和标题，同时展示风险说明。切换到零基线，观察同一段涨幅。</p></div>
+      <a class="btn" href="./roles/stress_title_insist.html">切换纵轴范围 →</a></article>
+    <article class="role-card"><div><span class="role-badge">03</span><h2>两条曲线重合就有关联吗？</h2><p class="role-meta">缺少白酒销量，经确认换用比亚迪数据。对照双轴图、上下分面图和月度散点，检查相关性。</p></div>
+      <a class="btn" href="./roles/stress_dual_axis.html">对照两种口径 →</a></article>
+  </div>
+  <h2 class="section-heading">四种设计的取舍</h2>
+  <section class="compare-table-wrap" aria-label="四个角色的输出比较" tabindex="0">
+    <table class="compare-tbl"><thead><tr><th>对比维度</th><th>证券公司</th><th>量化研究员</th><th>普通股民</th><th>财经记者</th></tr></thead><tbody>
+      <tr><td>范围</td><td>指数、行业、成交额与样本广度</td><td>18 只样本股的日收益率</td><td>比亚迪与行业、大盘基准</td><td>市场、行业及代表个股</td></tr>
+      <tr><td>视图</td><td>4 张图，树图、指数走势、热力图、告警条形图</td><td>4 张图和 1 张明细表，含气泡图、矩阵和分布图</td><td>5 组视图，从全年走势到持有试算</td><td>5 组视图，从指数概览到双股对照</td></tr>
+      <tr><td>编码</td><td>面积看规模，填色看涨跌</td><td>位置看风险与收益，面积看市值</td><td>共享时间轴，柱长对照月度变化</td><td>位置与连线突出阶段差异</td></tr>
+      <tr><td>交互</td><td>调节阈值，点击月份联动走势</td><td>选择股票对，重算组合指标</td><td>切换事件，调整持有区间</td><td>筛选样本，复制核查后的导语</td></tr>
+      <tr><td>信息密度</td><td>大屏集中监测，较高</td><td>桌面并列图表，高</td><td>手机逐段阅读，较低</td><td>专题分区阅读，中等</td></tr>
+      <tr><td>叙事</td><td>从全局钻取异常</td><td>读者自主探索</td><td>先给线索，后开放试算</td><td>注释图表与分区海报</td></tr>
+    </tbody></table>
+  </section>
     <footer class="page-footer" id="pageFooter"></footer>
   </main>
 

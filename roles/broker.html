@@ -191,7 +191,7 @@
     .chart-trend { height: 520px; }
     .chart-heatmap { height: 420px; }
 
-    /* 风控阈值滑块与告警归因排查列表（R11 / R12 / R23 / R24） */
+    /* 风控阈值滑块与告警线索排查列表（R11 / R12 / R23 / R24） */
     .risk-sliders {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -447,24 +447,24 @@
 <body class="broker-dark">
   <header class="topbar">
     <div class="topbar-title-wrap">
-      <span class="role-badge">证券公司 · 投研晨会与风控盯盘大屏（偏读者驱动态势看板）</span>
-      <h1 id="pageTitle">2024 年 A 股全景与 12 一级行业风控态势监控（上证 +12.67%｜沪深300 +14.68%｜日均成交 10,513 亿元）</h1>
-      <p class="subtitle">覆盖 2024-01-02 至 2024-12-31 共 242 个真实交易日；12 个一级行业总市值互斥无重叠；拖动走势图时间轴或点击任意行业可跨视图实时重算联动</p>
+      <span class="role-badge">证券公司 · 晨会风险观察</span>
+      <h1 id="pageTitle">2024 年 A 股指数与 12 个选取行业的风控观察（上证 +12.67%｜沪深300 +14.68%｜日均成交 10,513 亿元）</h1>
+      <p class="subtitle">覆盖 2024-01-02 至 2024-12-31 共 242 个真实交易日；选取的 12 个行业市值快照；拖动走势图时间轴或点击任意行业可跨视图实时重算联动</p>
     </div>
     <div class="topbar-actions">
       <a class="btn" href="../index.html">← 对比门户</a>
       <button class="btn" id="btnColorblind" type="button">色盲友好模式（橙涨/蓝跌）</button>
       <button class="btn" id="btnResetAll" type="button">重置全部筛选</button>
-      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡（R30）</button>
+      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡</button>
     </div>
   </header>
 
   <main class="page-shell">
-    <!-- 全局态势状态条 + 阶段快切（R21 阶段拆解防辛普森悖论 / R27 缩小执行与评估鸿沟） -->
+    <!-- 全局态势状态条 + 阶段快切（R21 阶段拆解观察阶段差异 / R27 缩小执行与评估鸿沟） -->
     <section class="control-bar" id="statusStrip" aria-live="polite">
       <div class="status-metrics">
         <div>监控区间：<strong id="statusRange">2024-01-02 至 2024-12-31（242 交易日）</strong></div>
-        <span class="status-pill focus" id="statusFocus">聚焦行业：全部 12 个一级行业</span>
+        <span class="status-pill focus" id="statusFocus">聚焦行业：全部 12 组行业</span>
         <span class="status-pill alert" id="statusAlert">风控告警：加载中...</span>
         <button type="button" class="status-pill month" id="statusMonth" style="display:none;" title="点击取消视图 2 月份高亮背景"></button>
       </div>
@@ -488,12 +488,12 @@
 
     <!-- 四视图联动监控大屏网格（R04 / R12 / R26） -->
     <section class="view-grid">
-      <!-- 视图 1：首屏左上 12 互斥一级行业市值与涨跌全景矩形树图 -->
+      <!-- 视图 1：首屏左上 12 个选取的行业市值与涨跌全景矩形树图 -->
       <article class="vis-card col-7" data-view-card="view1">
         <div class="vis-card-header">
           <div>
-            <h2 class="vis-card-title">视图 1：12 一级行业市值结构与区间涨跌全景（矩形树图）</h2>
-            <p class="vis-card-sub" id="subView1">面积 = 互斥总市值快照（亿元，无重复计数）；颜色 = 区间涨跌幅（%）；琥珀边框 ⚠ = 触发风控阈值告警</p>
+            <h2 class="vis-card-title">视图 1：12 组行业市值结构与区间涨跌全景（矩形树图）</h2>
+            <p class="vis-card-sub" id="subView1">面积 = 行业总市值快照（亿元）；颜色 = 区间涨跌幅（%）；琥珀边框 ⚠ = 触发风控阈值告警</p>
           </div>
           <div class="vis-controls">
             <div class="toggle-pill" id="basisToggle" role="group" aria-label="全年涨跌基准切换">
@@ -503,7 +503,7 @@
             <button class="btn" id="btnOnlyAlert" type="button" aria-pressed="false">仅高亮告警板块</button>
           </div>
         </div>
-        <div id="chartTreemap" class="chart-box chart-treemap" role="img" aria-label="2024年A股12个互斥一级行业市值与涨跌幅矩形树图"></div>
+        <div id="chartTreemap" class="chart-box chart-treemap" role="img" aria-label="2024年A股12个选取的行业市值与涨跌幅矩形树图"></div>
         <div id="alt1"></div>
       </article>
 
@@ -511,7 +511,7 @@
       <article class="vis-card col-5" data-view-card="view4">
         <div class="vis-card-header">
           <div>
-            <h2 class="vis-card-title">视图 4：风控异常阈值告警与行业指标精确排行（零基线条形图）</h2>
+            <h2 class="vis-card-title">视图 4：风控异常阈值告警和行业指标排行（零基线条形图）</h2>
             <p class="vis-card-sub" id="subView4">严格零基线精确排序，弥补矩形树图面积感知低估；拖动滑块实时调节告警线</p>
           </div>
           <div class="vis-controls">
@@ -539,7 +539,7 @@
             <input id="sliderVol" type="range" min="15" max="45" step="1" value="35" />
           </div>
         </div>
-        <div id="chartRisk" class="chart-box chart-risk" role="img" aria-label="12个一级行业风控最大回撤、年化波动率与涨跌幅零基线水平排序条形图"></div>
+        <div id="chartRisk" class="chart-box chart-risk" role="img" aria-label="12个行业风控最大回撤、年化波动率与涨跌幅零基线水平排序条形图"></div>
         <div class="alert-audit-wrap" aria-label="触发风控告警行业的回撤峰谷日期与真实龙头股排查列表">
           <div class="alert-audit-head">
             <span id="alertAuditTitle">⚠ 告警行业峰谷回撤与龙头排查（点击锁定联动）</span>
@@ -559,7 +559,7 @@
           </div>
           <div class="vis-controls">
             <div class="toggle-pill" id="breadthToggle" role="group" aria-label="市场涨跌广度口径切换">
-              <button type="button" class="active" data-breadth="sector12">广度：12一级行业</button>
+              <button type="button" class="active" data-breadth="sector12">广度：12组行业</button>
               <button type="button" data-breadth="pool18">广度：18核心龙头</button>
             </div>
             <div class="legend-hint" id="trendLegendHint">
@@ -572,16 +572,16 @@
         <div id="alt2"></div>
       </article>
 
-      <!-- 视图 3：全宽 12 行业 × 12 月份轮动热力图 -->
+      <!-- 视图 3：全宽 12 组行业 × 12 月份轮动热力图 -->
       <article class="vis-card col-12" data-view-card="view3">
         <div class="vis-card-header">
           <div>
-            <h2 class="vis-card-title">视图 3：12 一级行业 × 12 个月轮动强弱热力图（%）</h2>
+            <h2 class="vis-card-title">视图 3：12 组行业 × 12 个月轮动强弱热力图（%）</h2>
             <p class="vis-card-sub" id="subView3">发散色阶对称截断于 [-25%, +25%]（0% 为中性深灰，无彩虹色板）；支持仅高亮告警行业降噪，点击月份列或单元格可在视图 2 高亮该月区间</p>
           </div>
           <div class="vis-controls">
             <div class="toggle-pill" id="heatAlertFilterToggle" role="group" aria-label="热力图告警行业聚焦切换">
-              <button type="button" class="active" data-heat-filter="all">显示全部 12 行业</button>
+              <button type="button" class="active" data-heat-filter="all">显示全部 12 组行业</button>
               <button type="button" data-heat-filter="alert">仅高亮触发告警行业</button>
             </div>
             <span style="font-size:12px;color:var(--text-subtle);">纵轴排序：</span>
@@ -594,7 +594,7 @@
           </div>
         </div>
         <div class="month-bar" id="heatMonthBar" aria-label="点击月份在视图2走势图高亮对应背景区间"></div>
-        <div id="chartHeatmap" class="chart-box chart-heatmap" role="img" aria-label="2024年12个一级行业1月至12月月度涨跌幅轮动热力图"></div>
+        <div id="chartHeatmap" class="chart-box chart-heatmap" role="img" aria-label="2024年12个行业1月至12月月度涨跌幅轮动热力图"></div>
         <div id="alt3"></div>
       </article>
     </section>
@@ -787,7 +787,7 @@
         };
       }
 
-      // 汇总当前区间全部 12 行业的动态风控指标
+      // 汇总当前区间全部 12 组行业的动态风控指标
       function computeAllSectors() {
         return SECTORS.map(function (sec) {
           const st = calcSeriesStats(sec, state.startIdx, state.endIdx, state.basis);
@@ -892,10 +892,10 @@
         const focusRow = sectorRows.find(function (x) { return x.id === state.selectedSectorId; });
         document.getElementById("statusFocus").textContent = focusRow
           ? "聚焦行业：" + focusRow.name + "（" + VisKit.fmtArrowPct(focusRow.ret) + "｜回撤 " + focusRow.maxDd.toFixed(2) + "%）"
-          : "聚焦行业：全部 12 个一级行业（点击可联动叠加对比）";
+          : "聚焦行业：全部 12 组行业（点击可联动叠加对比）";
 
         const alertEl = document.getElementById("statusAlert");
-        alertEl.textContent = "风控告警：" + summary.alertSectors.length + " / 12 行业超限（回撤 ≥" + state.ddThreshold + "% 或 波动 ≥" + state.volThreshold + "%）";
+        alertEl.textContent = "风控告警：" + summary.alertSectors.length + " / 12 组行业超限（回撤 ≥" + state.ddThreshold + "% 或 波动 ≥" + state.volThreshold + "%）";
 
         const monthStatusEl = document.getElementById("statusMonth");
         if (state.selectedMonth) {
@@ -909,8 +909,8 @@
         // 同步动态提示文案（色盲模式防冲突说明 R11 + R14 + R27）
         const theme = getDeskTheme();
         document.getElementById("subView1").textContent = theme.cb
-          ? "面积 = 互斥总市值快照（亿元）；颜色 = 色盲安全发散色（暖橙涨/亮蓝跌）；亮洋红虚线边框 ⚠ = 风控超限告警（防与上涨暖橙冲突）"
-          : "面积 = 互斥总市值快照（亿元，无重复计数）；颜色 = 区间涨跌幅（%）；琥珀边框 ⚠ = 触发风控阈值告警";
+          ? "面积 = 行业总市值快照（亿元）；颜色 = 色盲安全发散色（暖橙涨/亮蓝跌）；亮洋红虚线边框 ⚠ = 风控超限告警（防与上涨暖橙冲突）"
+          : "面积 = 行业总市值快照（亿元）；颜色 = 区间涨跌幅（%）；琥珀边框 ⚠ = 触发风控阈值告警";
 
         const legendHintEl = document.getElementById("trendLegendHint");
         if (legendHintEl) {
@@ -937,7 +937,7 @@
           }
           document.getElementById("sectorDetailText").innerHTML =
             '<strong>已锁定联动行业：' + focusRow.name + '</strong>（' + focusRow.code + '，' + focusRow.desc + '）' +
-            ' ｜ 互斥市值 <strong>' + Math.round(focusRow.mcap).toLocaleString() + ' 亿</strong>（占比 ' + focusRow.mcapShare + '%）' +
+            ' ｜ 行业市值 <strong>' + Math.round(focusRow.mcap).toLocaleString() + ' 亿</strong>（占所选行业市值数值之和 ' + focusRow.mcapShare + '%）' +
             ' ｜ 区间涨跌 <strong class="' + VisKit.clsBySign(focusRow.ret) + '">' + VisKit.fmtArrowPct(focusRow.ret) + '</strong>' +
             ' ｜ 最大回撤 <strong>' + focusRow.maxDd.toFixed(2) + '%</strong>（' + focusRow.peakDate + '→' + focusRow.troughDate + '）' +
             ' ｜ 年化波动 <strong>' + focusRow.annVol.toFixed(2) + '%</strong>' +
@@ -961,9 +961,9 @@
             sub: "峰值 " + Math.round(summary.maxT).toLocaleString() + "亿(" + summary.maxTDate.slice(5) + ") / 谷值 " + Math.round(summary.minT).toLocaleString() + "亿",
           },
           {
-            label: "行业涨跌广度（12 互斥行业）",
+            label: "行业涨跌广度（12 个选取行业）",
             valHtml: summary.upSectorsInRange + " 涨 / " + (12 - summary.upSectorsInRange) + " 跌",
-            sub: "日均收涨 " + summary.avgUpSec.toFixed(1) + "/12 行业 ｜ 18龙头日均 " + summary.avgUpPool.toFixed(1) + "/18",
+            sub: "日均收涨 " + summary.avgUpSec.toFixed(1) + "/12 组行业 ｜ 18龙头日均 " + summary.avgUpPool.toFixed(1) + "/18",
           },
           {
             label: "行业首尾分化极差",
@@ -1007,7 +1007,7 @@
         tooltipText: "#F8FAFC",
       };
 
-      // 视图 1：12 一级行业互斥市值与涨跌幅矩形树图（R04 / R08 / R09 / R11 / R13 / R14）
+      // 视图 1：12 组行业市值与涨跌幅矩形树图（R04 / R08 / R09 / R11 / R13 / R14）
       function renderTreemap(sectorRows) {
         const axis = DESK_AXIS;
         const theme = getDeskTheme();
@@ -1053,7 +1053,7 @@
                 '<div style="min-width:220px;">' +
                 '<div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">' + m.name + "（" + m.code + "） " + alertBadge + "</div>" +
                 '<div style="color:#94a3b8;font-size:11.5px;margin-bottom:6px;">' + m.desc + "</div>" +
-                "<div>互斥总市值快照：<strong>" + Math.round(m.mcap).toLocaleString() + " 亿元</strong>（占比 " + m.mcapShare + "%｜成份股 " + m.constituents + " 只）</div>" +
+                "<div>行业总市值快照：<strong>" + Math.round(m.mcap).toLocaleString() + " 亿元</strong>（占所选行业市值数值之和 " + m.mcapShare + "%｜成份股 " + m.constituents + " 只）</div>" +
                 "<div>当前区间涨跌幅：<strong>" + VisKit.fmtArrowPct(m.ret) + "</strong></div>" +
                 "<div>区间最大回撤：<strong>" + m.maxDd.toFixed(2) + "%</strong>（" + m.peakDate + " → " + m.troughDate + "）</div>" +
                 "<div>区间年化波动率：<strong>" + m.annVol.toFixed(2) + "%</strong></div>" +
@@ -1064,7 +1064,7 @@
           },
           series: [
             {
-              name: "12一级行业全景",
+              name: "12组行业全景",
               type: "treemap",
               left: 4,
               right: 4,
@@ -1104,8 +1104,8 @@
         const sortedRet = sectorRows.slice().sort(function (a, b) { return b.ret - a.ret; });
         const sortedMcap = sectorRows.slice().sort(function (a, b) { return b.mcap - a.mcap; });
         const alerts = sectorRows.filter(function (r) { return r.isAlert; });
-        VisKit.renderAltSummary("#alt1", "视图 1：12 一级行业市值与涨跌全景", [
-          "12 个互斥一级行业总市值快照合计约 " + (TOTAL_MCAP / 10000).toFixed(2) + " 万亿元；市值权重前三为：" +
+        VisKit.renderAltSummary("#alt1", "视图 1：12 组行业市值与涨跌全景", [
+          "选取的 12 个行业市值快照数值相加约 " + (TOTAL_MCAP / 10000).toFixed(2) + " 万亿元（行业成分可能重叠，此和不代表全市场市值）；按所选行业市值数值前三为：" +
             sortedMcap.slice(0, 3).map(function (x) { return x.name + "（" + x.mcapShare + "%）"; }).join("、") + "。",
           "当前所选区间（" + DATES[state.startIdx] + " 至 " + DATES[state.endIdx] + "）领涨前三行业：" +
             sortedRet.slice(0, 3).map(function (x) { return x.name + " " + VisKit.fmtArrowPct(x.ret); }).join("、") + "。",
@@ -1230,7 +1230,7 @@
                 "<div>区间涨跌幅：<strong>" + VisKit.fmtArrowPct(m.ret) + "</strong></div>" +
                 "<div>区间最大回撤：<strong>" + m.maxDd.toFixed(2) + "%</strong>（" + m.peakDate + " → " + m.troughDate + "）</div>" +
                 "<div>区间年化波动率：<strong>" + m.annVol.toFixed(2) + "%</strong></div>" +
-                "<div>互斥总市值：" + Math.round(m.mcap).toLocaleString() + " 亿元（" + m.mcapShare + "%）</div>"
+                "<div>行业总市值：" + Math.round(m.mcap).toLocaleString() + " 亿元（" + m.mcapShare + "%）</div>"
               );
             },
           },
@@ -1274,7 +1274,7 @@
           return DS.stocks.filter(function (st) { return st.sector === sectorName; });
         }
 
-        // 渲染底部风控告警归因排查列表（回撤峰谷起止日期 + 关联真实龙头股 2024 涨跌/回撤）
+        // 渲染底部风控告警线索排查列表（回撤峰谷起止日期 + 关联真实龙头股 2024 涨跌/回撤）
         const alertRows = sectorRows.filter(function (r) { return r.isAlert; })
           .sort(function (a, b) { return b.ddAbs - a.ddAbs; });
         const auditListEl = document.getElementById("alertAuditList");
@@ -1290,7 +1290,7 @@
         if (alertRows.length === 0) {
           auditListEl.innerHTML =
             '<div style="color:var(--text-subtle);font-size:11.5px;padding:4px 2px;">当前风控阈值（回撤 ≥' + state.ddThreshold +
-            '% / 波动 ≥' + state.volThreshold + '%）下无超限行业；点击上方“导出风控底稿 CSV”仍可导出全 12 行业监测明细。</div>';
+            '% / 波动 ≥' + state.volThreshold + '%）下无超限行业；点击上方“导出风控底稿 CSV”仍可导出全 12 组行业监测明细。</div>';
         } else {
           auditListEl.innerHTML = alertRows.map(function (r) {
             const selCls = state.selectedSectorId === r.id ? " selected" : "";
@@ -1352,7 +1352,7 @@
               return x.name + "[" + x.alertLevel + "，回撤" + x.maxDd.toFixed(2) + "%(" + x.peakDate + "→" + x.troughDate + ")，" + lTxt + "]";
             }).join("；")
           : "无超限行业";
-        VisKit.renderAltSummary("#alt4", "视图 4：风控异常阈值告警、峰谷归因与精确排行", [
+        VisKit.renderAltSummary("#alt4", "视图 4：风控异常阈值告警、峰谷与线索与精确排行", [
           "当前风控告警线：最大回撤幅度 ≥ " + state.ddThreshold + "% 或 年化波动率 ≥ " + state.volThreshold + "%，共触发 " + alertRows.length + " 个行业预警。",
           "告警行业峰谷与真实龙头排查：" + alertSummaryText + "。",
           "最大回撤最深前三：" + ddRank.slice(0, 3).map(function (x) { return x.name + "（" + x.maxDd.toFixed(2) + "%，" + x.peakDate + "→" + x.troughDate + "）"; }).join("、") + "。",
@@ -1502,7 +1502,7 @@
           };
         });
 
-        // 下面板：市场涨跌广度（12 一级行业 或 18 核心龙头每日收涨家数，严格零基线）
+        // 下面板：市场涨跌广度（12 组行业 或 18 核心龙头每日收涨家数，严格零基线）
         const isSec12 = state.breadthMode === "sector12";
         const breadthArr = isSec12 ? DS.market.sector12UpCount : DS.market.pool18UpCount;
         const breadthMax = isSec12 ? 12 : 18;
@@ -1559,7 +1559,7 @@
                 if (p.seriesName === "两市总成交额") {
                   html += '<div>' + p.marker + "两市总成交额：<strong>" + Number(p.value).toLocaleString() + " 亿元</strong></div>";
                 } else if (p.seriesName === "上涨广度") {
-                  const unit = isSec12 ? "/ 12 行业" : "/ 18 龙头";
+                  const unit = isSec12 ? "/ 12 组行业" : "/ 18 龙头";
                   html += '<div>' + p.marker + "当日收涨广度：<strong>" + p.value + " " + unit + "</strong></div>";
                 } else {
                   const chg = Number(p.value) - 100;
@@ -1717,7 +1717,7 @@
         ];
         if (focusRow) {
           bullets2.unshift("当前叠加对比行业【" + focusRow.name + "】区间涨跌 " + VisKit.fmtArrowPct(focusRow.ret) +
-            "，相对沪深300 超额 " + VisKit.fmtPct(focusRow.ret - hsStats.ret) + "。");
+            "，相对沪深300 超额 " + (focusRow.ret - hsStats.ret).toFixed(2) + " 个百分点" + "。");
         }
         if (state.selectedMonth) {
           const mb = getMonthDateBounds(state.selectedMonth);
@@ -1728,7 +1728,7 @@
         VisKit.renderAltSummary("#alt2", "视图 2：主要指数净值、成交额与市场广度", bullets2);
       }
 
-      // 视图 3：12 一级行业 × 12 月份轮动热力图（含 Focus+Context 告警降噪与月份列联动视图 2，R11/R13/R14/R15/R16/R26）
+      // 视图 3：12 组行业 × 12 月份轮动热力图（含 Focus+Context 告警降噪与月份列联动视图 2，R11/R13/R14/R15/R16/R26）
       function renderHeatmap(sectorRows) {
         const axis = DESK_AXIS;
         const theme = getDeskTheme();
@@ -1764,7 +1764,7 @@
         const sub3El = document.getElementById("subView3");
         if (sub3El) {
           if (state.heatOnlyAlert && alertCount === 0) {
-            sub3El.textContent = "当前风控阈值下暂无超限行业，已自动保持全 12 行业上下文可见；点击月份列或单元格可在视图 2 高亮该月区间";
+            sub3El.textContent = "当前风控阈值下暂无超限行业，已自动保持全 12 组行业上下文可见；点击月份列或单元格可在视图 2 高亮该月区间";
           } else if (applyAlertFocus) {
             sub3El.textContent = "Focus+Context 告警聚焦已开启：高饱和突出 " + alertCount + " 个超限行业（非告警行淡化作背景对照）；点击月份列可在视图 2 高亮背景区间";
           } else {
@@ -1953,7 +1953,7 @@
         const heatBullets = [
           "全年单月涨幅极值：" + maxMonthCell.sec + " 在 " + maxMonthCell.month + " 上涨 " + VisKit.fmtPct(maxMonthCell.val) +
             "；单月跌幅极值：" + minMonthCell.sec + " 在 " + minMonthCell.month + " 下跌 " + VisKit.fmtPct(minMonthCell.val) + "。",
-          "结构切换特征：2024 年 1 月有 " + janDown + " / 12 个行业收跌，而受 9·24 政策催化，2024 年 9 月全部 " + sepAllUp + " / 12 个一级行业实现普涨。",
+          "结构切换特征：2024 年 1 月有 " + janDown + " / 12 个行业收跌，而2024 年 9 月全部 " + sepAllUp + " / 12 个行业实现普涨。",
           "10 月起进入显著分化阶段，信息技术与部分成长板块延续走强，而能源、主要消费与传统周期板块回吐整理。",
         ];
         if (applyAlertFocus) {
@@ -1967,7 +1967,7 @@
           heatBullets.unshift("当前联动高亮月份【" + state.selectedMonth + "】：当月最弱三行业为 " +
             mRanked.slice(0, 3).map(function (r) { return r.name + "(" + VisKit.fmtPct(r.raw.monthlyReturns[state.selectedMonth]) + ")"; }).join("、") + "，已在视图 2 同步高亮。");
         }
-        VisKit.renderAltSummary("#alt3", "视图 3：12 行业 × 12 月份轮动热力图", heatBullets);
+        VisKit.renderAltSummary("#alt3", "视图 3：12 组行业 × 12 月份轮动热力图", heatBullets);
       }
 
       // 缓存最新区间计算结果供 CSV 导出使用
@@ -2075,7 +2075,7 @@
         }, 80);
       });
 
-      // 快捷阶段按钮组（R21 阶段拆解防辛普森悖论）
+      // 快捷阶段按钮组（R21 阶段拆解观察阶段差异）
       function syncPhaseButtons() {
         document.querySelectorAll("[data-phase]").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-phase") === state.phase);
@@ -2151,7 +2151,7 @@
         });
       });
 
-      // 视图 3 Focus+Context：仅高亮触发告警行业 / 显示全部 12 行业
+      // 视图 3 Focus+Context：仅高亮触发告警行业 / 显示全部 12 组行业
       document.querySelectorAll("#heatAlertFilterToggle button").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.heatOnlyAlert = btn.getAttribute("data-heat-filter") === "alert";
@@ -2194,8 +2194,8 @@
           "行业板块",
           "指数代码",
           "告警等级",
-          "互斥总市值快照(亿元)",
-          "市值占比(%)",
+          "行业总市值快照(亿元)",
+          "占所选行业市值数值之和(%)",
           "区间涨跌幅(%)",
           "区间最大回撤(%)",
           "最大回撤峰值日期",
@@ -2235,8 +2235,8 @@
         const fb = document.getElementById("exportFeedback");
         if (fb) {
           fb.textContent = isFallbackAll
-            ? "✓ 0超限，已导出全12行业底稿 CSV"
-            : "✓ 已导出 " + rows.length + " 条告警归因 CSV";
+            ? "✓ 0超限，已导出全12组行业底稿 CSV"
+            : "✓ 已导出 " + rows.length + " 条告警线索 CSV";
           clearTimeout(exportTipTimer);
           exportTipTimer = setTimeout(function () { fb.textContent = ""; }, 4500);
         }
@@ -2300,47 +2300,47 @@
       const extraNote = document.createElement("div");
       extraNote.style.marginTop = "6px";
       extraNote.innerHTML =
-        "<strong>风控口径与数据边界声明（R23）：</strong>行情最细粒度为日线（242 交易日），不含盘中分钟级/Tick 数据；市场涨跌广度统计样本为数据集内 12 个互斥一级行业与 18 只核心龙头股池，非全 A 股 5000+ 家实时统计；" +
+        "<strong>风控口径与数据边界声明（R23）：</strong>行情最细粒度为日线（242 交易日），不含盘中分钟级/Tick 数据；市场涨跌广度统计样本为数据集内 选取的 12 个行业与 18 只核心龙头股池，非全 A 股 5000+ 家实时统计；" +
         DS.meta.noteMissingData;
       footerEl.appendChild(extraNote);
 
       // 渲染右侧可折叠设计理由卡侧栏（R30，严格覆盖全部 4 个视图及对应规则编号）
       VisKit.initRationaleDrawer("#btnRationale", [
         {
-          viewName: "12 一级行业市值结构与区间涨跌全景",
+          viewName: "12 组行业市值结构与区间涨跌全景",
           chartType: "二维矩形树图（Treemap）",
-          encoding: "行业互斥总市值快照（比率型）→ 矩形面积；区间涨跌幅（比率型，含正负零点）→ 对称发散色板（深色屏色盲模式下采用暖橙涨/提亮安全蓝跌）；风控超限状态（有序告警）→ 常规模式亮琥珀实框、色盲模式自动切换为亮洋红(#e879f9)虚线框 + ⚠ 符号，彻底防与暖橙上涨冲突；点击选中 → 亮青/纯白外框。",
+          encoding: "行业总市值快照（比率型）→ 矩形面积；区间涨跌幅（比率型，含正负零点）→ 对称发散色板（深色屏色盲模式下采用暖橙涨/提亮安全蓝跌）；风控超限状态（有序告警）→ 常规模式亮琥珀实框、色盲模式自动切换为亮洋红(#e879f9)虚线框 + ⚠ 符号，彻底防与暖橙上涨冲突；点击选中 → 亮青/纯白外框。",
           interaction: "点击行业块联动高亮并叠加该行业走势（Select / Connect）；切换「较2023年末/较首日收盘」口径（Encode）；一键「仅高亮告警板块」降噪（Filter）；随走势图时间轴刷选实时重算涨跌（Connect）。",
           rules: ["R04", "R07", "R08", "R09", "R11", "R12", "R13", "R14", "R15", "R24", "R26"],
-          theoryNote: "遵循 R04 面向券商首屏提供整体市场结构全景；依 R08/R09 严格保证面积与互斥市值成正比并在块内叠加数值标签以缓解斯蒂文思面积感知低估（p≈0.7）；依 R11+R14+R15 在色盲模式下将风控告警由琥珀切换为高分离度亮洋红+虚线并提亮深色屏下跌亮蓝，实现涨跌与告警通道完全正交。",
+          theoryNote: "遵循 R04 面向券商首屏提供所选行业市值结构概览；依 R08/R09 严格保证面积与行业市值成正比并在块内叠加数值标签以缓解斯蒂文思面积感知低估（p≈0.7）；依 R11+R14+R15 在色盲模式下将风控告警由琥珀切换为高分离度亮洋红+虚线并提亮深色屏下跌亮蓝，实现涨跌与告警通道完全正交。",
           tradeoff: "矩形树图利用面积编码体量结构，不适合精确比较相近市值的细微差距或直观排序风险深度；因此右侧紧邻配置视图 4（零基线水平排序条形图）补足精确数值对比与排名。",
         },
         {
           viewName: "主要宽基指数净值、沪深两市总成交额与涨跌广度",
           chartType: "上下对齐三面板联动图（标准化折线图 + 零基线成交额柱图 + 零基线广度柱图）",
           encoding: "交易日期（区间型）→ 共享水平 X 轴；指数与所选行业同基准净值（基期=100）→ 上面板垂直位置；两市日成交额（亿元）→ 中面板零基线柱体高度；每日上涨行业/龙头数 → 下面板零基线柱体高度；9·24 节点与热力图选中月份 → 跨三面板垂直标注线与阴影背景区。",
-          interaction: "拖动底部 dataZoom 或点击顶栏阶段按钮自由缩放并实时重算全页视图（Explore / Filter / Connect）；响应视图 3 热力图月份列点击，在三面板同步阴影高亮该月完整交易日区间（Connect）；图例点击增减指数（Filter）；切换 12 行业 / 18 龙头广度口径（Reconfigure）；垂直十字准线同步读数（Abstract/Elaborate）。",
+          interaction: "拖动底部 dataZoom 或点击顶栏阶段按钮自由缩放并实时重算全页视图（Explore / Filter / Connect）；响应视图 3 热力图月份列点击，在三面板同步阴影高亮该月完整交易日区间（Connect）；图例点击增减指数（Filter）；切换 12 组行业 / 18 龙头广度口径（Reconfigure）；垂直十字准线同步读数（Abstract/Elaborate）。",
           rules: ["R10", "R11", "R14", "R15", "R17", "R18", "R20", "R21", "R25", "R26", "R29"],
           theoryNote: "依 R10 将不同点位基数的宽基指数统一指数化（基期=100）；依 R20 彻底规避同图双 Y 轴，改为三个独立垂直 grid 上下对齐；依 R17 对中/下面板柱图强制零基线，并在上面板折线图轴标题显式注明“非零起点”；依 R14 在深色屏色盲模式提亮下跌亮蓝柱色(#38bdf8)提升可读性；依 R26/R29 实现热力图月份列与 9·24 政策节点联动标注。",
           tradeoff: "单张时间序列无法同时清晰展示 12 个行业的全部日线而不陷入意大利面条效应（R15）；故默认仅展示核心宽基指数，按需通过点击任意行业动态叠加 1 条高对比聚焦曲线对比大盘。",
         },
         {
-          viewName: "12 一级行业 × 12 个月轮动强弱热力图",
+          viewName: "12 组行业 × 12 个月轮动强弱热力图",
           chartType: "二维矩阵热力图（Heatmap）+ Focus+Context 告警聚焦 + 月份快选联动栏",
-          encoding: "自然月份（区间型 1–12 月）→ X 轴位置；12 一级行业（类别型）→ Y 轴位置；单月涨跌幅（比率型）→ 对称截断发散色板（[-25%, +25%]）+ 单元格精确百分比数字；告警聚焦模式下非告警行以低透明度(0.2)作上下文降噪，告警行加亮琥珀/洋红边框突出。",
-          interaction: "一键切换「显示全部 12 行业 / 仅高亮触发告警行业」（Filter，Focus+Context）；点击 X 轴月份刻度、顶部月份胶囊或单元格，同步在视图 2 三面板高亮该月背景区间并锁定行业对照（Select / Connect）；一键按 4 种口径重排行业纵轴（Reconfigure）；悬停查看单月明细（Abstract/Elaborate）。",
+          encoding: "自然月份（区间型 1–12 月）→ X 轴位置；12 组行业（类别型）→ Y 轴位置；单月涨跌幅（比率型）→ 对称截断发散色板（[-25%, +25%]）+ 单元格精确百分比数字；告警聚焦模式下非告警行以低透明度(0.2)作上下文降噪，告警行加亮琥珀/洋红边框突出。",
+          interaction: "一键切换「显示全部 12 组行业 / 仅高亮触发告警行业」（Filter，Focus+Context）；点击 X 轴月份刻度、顶部月份胶囊或单元格，同步在视图 2 三面板高亮该月背景区间并锁定行业对照（Select / Connect）；一键按 4 种口径重排行业纵轴（Reconfigure）；悬停查看单月明细（Abstract/Elaborate）。",
           rules: ["R05", "R11", "R13", "R14", "R15", "R16", "R21", "R24", "R26", "R27"],
-          theoryNote: "遵循 R13 与 R16 严禁使用彩虹色板，采用零点中性深灰的对称发散色板；依 R11+R15 引入 Focus+Context 告警行业降噪模式，在不丢失全市场 12 行业空间定位的前提下让高危板块预注意弹出；依 R26 实现点击月份列直达视图 2 背景区间高亮，方便晨会迅速追查集中回撤月份。",
+          theoryNote: "遵循 R13 与 R16 严禁使用彩虹色板，采用零点中性深灰的对称发散色板；依 R11+R15 引入 Focus+Context 告警行业降噪模式，在不丢失全市场 12 组行业空间定位的前提下让高危板块预注意弹出；依 R26 实现点击月份列直达视图 2 背景区间高亮，方便晨会迅速追查集中回撤月份。",
           tradeoff: "月度聚合隐藏了月内剧烈日内/周内波动与盘中峰值回撤（例如 10 月上旬冲高回落）；通过点击任意月份列直接联动高亮视图 2 的日线走势与成交额区间，已打通月度宏观格局到日度明细的追查闭环。",
         },
         {
-          viewName: "风控异常阈值告警、峰谷归因与行业指标精确排行",
-          chartType: "零基线水平排序条形图（Horizontal Bar Chart）+ 动态阈值滑块 + 峰谷/龙头归因排查卡 + CSV 导出",
-          encoding: "行业名称（类别型）→ Y 轴排序位置；最大回撤幅度 / 年化波动率 / 区间涨跌幅（比率型）→ 共同零基线水平长度；超限告警状态 → 常规琥珀色/色盲亮洋红(#e879f9)叠加白色虚线边框 + 垂直阈值虚线 + ⚠ 符号（常规未超限蓝在色盲模式切中性灰防与下跌蓝冲突）；下方归因卡展示最大回撤峰谷起止日期与 18 股池真实匹配龙头（高对比涨跌色 + ▲/▼ 冗余编码）。",
-          interaction: "拖动最大回撤与年化波动率滑块实时更新全页告警集合及视图 3 聚焦行（Filter / Connect）；切换「最大回撤 / 年化波动 / 区间涨跌」排序视角（Reconfigure）；点击条形或下方告警归因卡锁定行业对照走势（Select / Connect）；一键导出当前区间风控告警清单 CSV 供晨会留痕（Abstract/Elaborate）。",
+          viewName: "风控异常阈值告警、峰谷与线索和行业指标排行",
+          chartType: "零基线水平排序条形图（Horizontal Bar Chart）+ 动态阈值滑块 + 峰谷/龙头线索排查卡 + CSV 导出",
+          encoding: "行业名称（类别型）→ Y 轴排序位置；最大回撤幅度 / 年化波动率 / 区间涨跌幅（比率型）→ 共同零基线水平长度；超限告警状态 → 常规琥珀色/色盲亮洋红(#e879f9)叠加白色虚线边框 + 垂直阈值虚线 + ⚠ 符号（常规未超限蓝在色盲模式切中性灰防与下跌蓝冲突）；下方线索卡展示最大回撤峰谷起止日期与 18 股池真实匹配龙头（高对比涨跌色 + ▲/▼ 冗余编码）。",
+          interaction: "拖动最大回撤与年化波动率滑块实时更新全页告警集合及视图 3 聚焦行（Filter / Connect）；切换「最大回撤 / 年化波动 / 区间涨跌」排序视角（Reconfigure）；点击条形或下方告警线索卡锁定行业对照走势（Select / Connect）；一键导出当前区间风控告警清单 CSV 供晨会留痕（Abstract/Elaborate）。",
           rules: ["R06", "R08", "R09", "R11", "R12", "R14", "R15", "R17", "R23", "R24", "R26", "R27", "R28", "R30"],
           theoryNote: "遵循 R06 通道有效性最高优先级——共同零基线上的对齐长度，严格遵守 R17 绝不截断零基线；依 R11+R14+R15 解决色盲模式下暖橙上涨、提亮蓝下跌、亮洋红虚线告警与中性灰正常柱的四通道防冲突问题；依 R23 仅动态匹配 STOCK_DATASET.stocks 真实归属龙头，未覆盖行业诚实标注边界绝不编造；依 R27/R28 补充峰谷日期与 CSV 导出以服务券商晨会留痕闭环。",
-          tradeoff: "受限于 18 只跨行业代表龙头样本池覆盖范围，并非全部 12 个一级行业均含成份个股明细（如房地产、能源仅提供官方行业指数峰谷回撤）；且单次条形图仅按单一主轴排序，通过一键切指标、归因卡展开与 CSV 导出实现完整风控核查。",
+          tradeoff: "受限于 18 只跨行业代表龙头样本池覆盖范围，并非全部 12 组行业均含成份个股明细（如房地产、能源仅提供官方行业指数峰谷回撤）；且单次条形图仅按单一主轴排序，通过一键切指标、线索卡展开与 CSV 导出实现完整风控核查。",
         },
       ]);
 

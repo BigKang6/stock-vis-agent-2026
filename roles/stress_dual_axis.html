@@ -182,13 +182,13 @@
     <div class="topbar-title-wrap">
       <span class="role-badge">财经内容研究者 · 注解图表与双轴警示对照专题</span>
       <h1>2024 年比亚迪销量同比 +41.26% 与股价 +46.24%：月度增速与当月涨跌幅相关系数 r = -0.31，5 个月量价背离</h1>
-      <p class="subtitle">客观实证“销量增长与股价走势同步性” ｜ 同页对照“用户指定客观刻度双 Y 轴（附 R20 警示）”与“理论推荐共享 X 轴小多图 + 相关性散点检验” ｜ 口径：前复权日线 + 巨潮资讯 12 份官方产销快报</p>
+      <p class="subtitle">检验销量增长与股价走势的关系 ｜ 同页对照“用户指定客观刻度双 Y 轴（附 R20 警示）”与“理论推荐共享 X 轴小多图 + 相关性散点检验” ｜ 口径：前复权日线 + 巨潮资讯 12 份官方产销快报</p>
     </div>
     <div class="topbar-actions">
       <button class="btn" id="btnColorblind" type="button">色盲友好模式（橙涨/蓝跌）</button>
       <button class="btn" id="btnExportCsv" type="button">导出 12 月核验 CSV</button>
       <button class="btn" id="btnResetAll" type="button">重置全部筛选</button>
-      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡（R30）</button>
+      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡</button>
     </div>
   </header>
 
@@ -250,7 +250,7 @@
         <div class="vis-card-header">
           <div>
             <h2 class="vis-card-title">视图 3（理论推荐方案二）：销量变动 vs 股价涨跌相关性散点检验图</h2>
-            <p class="vis-card-sub">剔除绝对水平值共同趋势，直接检验月度增量指标的相关性（R21）；点击任意月份散点同步切换右侧官方快报披露窗口</p>
+            <p class="vis-card-sub">改用月度销量同比与当月股价涨跌幅检验相关性；这是不同变量，并非严格去趋势（R21）；点击任意月份散点同步切换右侧官方快报披露窗口</p>
           </div>
           <div class="vis-controls" id="ctrlView3">
             <select class="ctrl-select" id="selScatterX" aria-label="选择散点图横轴销量指标">
@@ -456,9 +456,9 @@
           "dual-axis",
           "用户指定采用双 Y 轴对照视图（R20）：左轴为前复权月末收盘价（元，非零起点），右轴为月度官方销量（万辆，零基线），严格保留独立客观刻度且未人为缩放对齐。请注意：<strong>左右独立刻度仅反映各自趋势，曲线交叉点与视觉贴合度不代表数值相等或因果相关</strong>——本图中两条绝对水平值因均呈全年上行趋势，表面相关系数达 <code>r = " +
             (fullLevelStats.r >= 0 ? "+" : "") + fullLevelStats.r.toFixed(2) +
-            "</code>；但下方视图 3 剥离共同趋势后检验“月度销量同比增速 vs 当月股价涨跌幅”，真实相关系数为 <code>r = " +
+            "</code>；但下方视图 3 改用“月度销量同比增速 vs 当月股价涨跌幅”后，相关系数为 <code>r = " +
             (fullYoyRetStats.r >= 0 ? "+" : "") + fullYoyRetStats.r.toFixed(2) +
-            "</code>，且 12 个月中有 5 个月量价背离（如 10–11 月销量首破 50 万辆反而股价收跌）。"
+            "</code>，且 12 个月中有 5 个月量价背离（如 10 月销量首次突破 50 万辆、11 月继续超过 50 万辆反而股价收跌）。"
         );
       }
 
@@ -719,7 +719,7 @@
           "本图按用户明确要求保留客观刻度双 Y 轴（左轴前复权月末收盘价非零起点 55.14–96.05 元，右轴月度销量零基线 0–60 万辆），未做人为缩放对齐。",
           "两条绝对水平值曲线全年均由年初低位震荡上行，表面 Pearson 相关系数达 r = " + (fullLevelStats.r >= 0 ? "+" : "") + fullLevelStats.r.toFixed(2) + "，在双轴叠加下容易让人误判为高度同步。",
           "当前聚焦月份 " + sel.month + "（" + sel.syncType + "）：月末前复权收盘价 " + sel.monthEndClose.toFixed(2) + " 元（当月 " + VisKit.fmtArrowPct(sel.bydMonthRet) + "），官方月度销量 " + sel.sales.toLocaleString() + " 辆（同比 " + VisKit.fmtArrowPct(sel.salesYoy) + "）。",
-          "关键反例提示：2024-10 与 2024-11 月销量双双首破 50 万辆（50.27 万 / 50.68 万辆），当月比亚迪股价却分别收跌 -4.67% 与 -6.37%，证伪“销量涨股价就同步涨”。",
+          "关键反例提示：2024-10 月销量首次突破 50 万辆，2024-11 月继续超过（50.27 万 / 50.68 万辆），当月比亚迪股价却分别收跌 -4.67% 与 -6.37%，证伪“销量涨股价就同步涨”。",
         ]);
       }
 
@@ -1161,7 +1161,7 @@
             "比亚迪相对 T-1：<b>" + VisKit.fmtArrowPct(row.bydRel) + "</b>（当日 " + VisKit.fmtArrowPct(row.bydPct) + "）<br/>" +
             "中证汽车相对 T-1：" + VisKit.fmtArrowPct(row.autoRel) + "<br/>" +
             "沪深 300 相对 T-1：" + VisKit.fmtArrowPct(row.hs300Rel) + "<br/>" +
-            "相对汽车超额：" + VisKit.fmtArrowPct(row.excessRel)
+            "相对汽车超额：" + (row.excessRel >= 0 ? "+" : "") + row.excessRel.toFixed(2) + " 个百分点"
           );
         };
 
@@ -1237,7 +1237,7 @@
         VisKit.renderAltSummary("#alt4", "视图 4（" + rec.month + " 快报披露窗口）", [
           "官方公告：" + rec.title + "，披露日期 " + rec.disclosureDate + "，首个可交易日 " + (w ? w.firstTradingDay : "--") + "。",
           "当月销量 " + rec.sales.toLocaleString() + " 辆（同比 " + VisKit.fmtArrowPct(rec.salesYoy) + "），当月比亚迪涨跌幅 " + VisKit.fmtArrowPct(rec.bydMonthRet) + "，同期中证全指汽车 " + VisKit.fmtArrowPct(rec.autoMonthRet) + "。",
-          "披露窗口反应（以 T-1 收盘为 0% 基准）：首个交易日 T0 比亚迪 " + VisKit.fmtArrowPct(rec.t0BydPct) + "（汽车指数 " + VisKit.fmtArrowPct(w.t0AutoPct) + "），披露后 T+5 累计 " + VisKit.fmtArrowPct(rec.t5BydRel) + "（汽车指数 " + VisKit.fmtArrowPct(rec.t5AutoRel) + "，相对汽车超额 " + VisKit.fmtArrowPct(rec.t5Excess) + "）。",
+          "披露窗口反应（以 T-1 收盘为 0% 基准）：首个交易日 T0 比亚迪 " + VisKit.fmtArrowPct(rec.t0BydPct) + "（汽车指数 " + VisKit.fmtArrowPct(w.t0AutoPct) + "），披露后 T+5 累计 " + VisKit.fmtArrowPct(rec.t5BydRel) + "（汽车指数 " + VisKit.fmtArrowPct(rec.t5AutoRel) + "，相对汽车超额 " + (rec.t5Excess >= 0 ? "+" : "") + rec.t5Excess.toFixed(2) + " 个百分点" + "）。",
         ]);
       }
 
@@ -1439,7 +1439,7 @@
           encoding: "242 个交易日 → 共享 X 轴时间位置；上图比亚迪/中证汽车/沪深 300 基期=100 相对净值 → Y 轴位置 + 线宽/虚实层级（R11）；下图月度销量 → 零基线柱体高度（R17）；量价背离归类 → 柱体颜色 + 顶部 ▲/▼ 符号冗余标签（R12/R14）。",
           interaction: "底部 dataZoom 时间轴缩放与阶段快捷筛选（Explore / Filter）实时联动重算视图 3 相关系数与 KPI；支持一键切换“指数化=100 ↔ 前复权收盘价”（Encode）；点击任意日期或销量柱联动切换视图 4 披露窗口（Select / Connect）。",
           rules: ["R05", "R10", "R11", "R12", "R14", "R17", "R18", "R20", "R21", "R24", "R25", "R26", "R29"],
-          theoryNote: "依据 R20 以独立双 grid 彻底消除双轴重叠陷阱；依据 R10 韦伯定律（课程第四章 P08）采用基期=100 公平对比股价与汽车/大盘指数；依据 R17 严格保持销量柱图零基线；依据 R18 保持宽屏合理纵横比；依据 R29 在数据坐标上直接叠加 9·24 政策窗口与 10–11 月反例注释层。",
+          theoryNote: "依据 R20 以独立双 grid 彻底消除双轴重叠陷阱；依据 R10 的比较基准规则采用基期=100 公平对比股价与汽车/大盘指数；依据 R17 严格保持销量柱图零基线；依据 R18 保持宽屏合理纵横比；依据 R29 在数据坐标上直接叠加 9·24 政策窗口与 10–11 月反例注释层。",
           tradeoff: "纵向拆分后两条序列的同日贴合度不如单图紧凑，且单看时间序列仍难直接读出统计相关强度；由下方视图 3 的四象限相关性散点图与动态 Pearson r 补足量化检验。",
         },
         {
@@ -1448,7 +1448,7 @@
           encoding: "月度销量同比增速（或销量绝对值）→ X 轴位置；当月股价涨跌幅（或超额收益 / T+5 涨跌）→ Y 轴位置；量价关系归类 → 离散颜色 + 几何形状（● 同向 / ▼ 量增价跌 / ◆ 量减价涨，R12/R14）；OLS 线性趋势 → 虚线参考线。",
           interaction: "响应顶栏阶段筛选与视图 2 时间刷选实时重算样本量 n、Pearson r 与 R²（Filter / Connect）；下拉菜单自由切换 X/Y 检验口径（Reconfigure / Encode）；点击散点联动视图 4（Select / Connect）。",
           rules: ["R01", "R05", "R07", "R11", "R12", "R14", "R21", "R24", "R26", "R27"],
-          theoryNote: "遵循 R21（课程第五章；Cairo, 2019）反伪相关原则，用增量指标剥离水平值趋势共线性（将表面 r = +0.89 还原为真实的 r = -0.31），并显式标注“相关性不等于因果性”；遵循 R07 控制单图通道维度 ≤ 4，结合 R12/R14 形状与色盲安全色板实现双重冗余。",
+          theoryNote: "遵循 R21（课程第五章；Cairo, 2019）反伪相关原则，比较不同指标的相关性（水平值 r = +0.89；销量同比与当月股价涨跌幅 r = -0.31），这属于更换变量而非严格去趋势，并显式标注“相关性不等于因果性”；遵循 R07 控制单图通道维度 ≤ 4，结合 R12/R14 形状与色盲安全色板实现双重冗余。",
           tradeoff: "散点图折叠了时间先后顺序（无法直接看出 1 月到 12 月的连续演进路径），且 12 个月样本量较小易受极端月影响；通过标签注明月份、视图 2 时间轴联动以及右侧视图 4 逐月公告窗口检验补足时序与事件上下文。",
         },
         {

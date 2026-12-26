@@ -128,7 +128,7 @@
       <a class="btn" href="../index.html">← 返回门户</a>
       <button class="btn" id="btnColorblind" type="button">色盲友好模式（橙涨/蓝跌）</button>
       <button class="btn" id="btnResetAll" type="button">重置筛选与全年视角</button>
-      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡（R30）</button>
+      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡</button>
     </div>
   </header>
 
@@ -138,7 +138,7 @@
       <div>
         <strong>编码设计说明（已放弃 3D 饼图 · 遵循 R06 / R09 / R15 / R17）：</strong>
         <p>
-          12 只持仓远超饼图 5 类上限，且 3D 透视与体积感知（斯蒂文思指数约 0.5）会系统性扭曲权重比例。本页改用<strong>共同零基线水平排序条形图</strong>精确比较权重与收益贡献，并按 5 大行业组统一着色（5 色 ≤ 7 上限），点击任意行业或个股即可联动全页。
+          12 只示例持仓较多，不利于用饼图精确比较，且 3D 透视可能扭曲面积与权重的对应关系。本页改用<strong>共同零基线水平排序条形图</strong>精确比较权重与收益贡献，并按 5 大行业组统一着色（5 种类别色），点击任意行业或个股即可联动全页。
         </p>
       </div>
       <div class="legend-inline" id="groupLegendBar" aria-label="行业大类快捷筛选"></div>
@@ -180,7 +180,7 @@
         <div class="vis-card-header">
           <div>
             <h2 class="vis-card-title">视图 2：单股静态收益贡献拆解（百分点 pp）</h2>
-            <p class="vis-card-sub" id="subView2">口径：期初示例权重 × 区间真实前复权涨跌幅；与视图 1 保持同序对齐，支持切换 9·24 前后防范辛普森悖论</p>
+            <p class="vis-card-sub" id="subView2">口径：期初示例权重 × 区间真实前复权涨跌幅；与视图 1 保持同序对齐，支持切换 9·24 前后观察阶段差异</p>
           </div>
           <div class="vis-controls">
             <div class="seg-group" id="periodControls" role="group" aria-label="收益统计阶段切换">
@@ -597,7 +597,7 @@
               return (
                 '<div style="font-weight:700;margin-bottom:4px;">' + d.name + "（" + d.code + "）</div>" +
                 "<div>当前排序：第 <strong>" + rank + "</strong> / 12 名</div>" +
-                "<div>行业大类 / 一级行业：" + d.group + " / " + d.sector + "</div>" +
+                "<div>行业大类 / 行业：" + d.group + " / " + d.sector + "</div>" +
                 "<div>示例持仓权重：<strong>" + d.weightPct.toFixed(1) + "%</strong></div>" +
                 "<div>" + m.pm.shortLabel + " 真实涨跌幅：<strong>" + VisKit.fmtArrowPct(d.periodRet) + "</strong></div>" +
                 "<div>静态收益贡献：<strong>" + fmtPP(d.contrib) + "</strong></div>" +
@@ -1079,7 +1079,7 @@
         }, 40);
 
         VisKit.renderAltSummary("#alt4", "示例组合、焦点个股与沪深 300 指数化走势", [
-          "本图以 2024-01-02 收盘 = 100 为统一基点（R10 韦伯相对比例，单 Y 轴避免双 Y 轴误导 R20，且明确标注纵轴非零起点 R17）。",
+          "本图以 2024-01-02 收盘 = 100 为统一基点（R10 统一基准，单 Y 轴避免双 Y 轴误导 R20，且明确标注纵轴非零起点 R17）。",
           "当前区间（" + dates[m.pm.startIdx] + " 至 " + dates[m.pm.endIdx] + "）：" + focus.name + " 净值由 " + focusWinStartNav.toFixed(2) + " 变动至 " + focusWinEndNav.toFixed(2) + "（区间前复权涨跌幅 " + VisKit.fmtArrowPct(focus.periodRet) + "）；12 股示例组合合成净值由 " + portWinStartNav.toFixed(2) + " 变动至 " + portWinEndNav.toFixed(2) + "（净值区间变动 " + VisKit.fmtArrowPct(portNavChg) + "）。",
           "图中标出了 2024-09-24 至 09-30 政策窗口注释层（R29）；拖动底部时间滑块将自动联动重算全页所有视图的区间贡献。",
         ]);
@@ -1229,7 +1229,7 @@
           encoding: "单股静态收益贡献（weightPct × 区间涨跌幅 / 100）→ 以 0 pp 为中轴的正负水平长度；盈亏方向 → A 股红涨绿跌发散色（一键切换蓝橙色盲友好）+ ▲/▼ 方向符号双通道冗余。",
           interaction: "一键切换 2024 全年 / 9·24 政策前 / 9·24 政策后阶段（Filter / Reconfigure）；响应视图 4 时间轴刷选实时重算（Connect）；与视图 1 保持同序水平对齐。",
           rules: ["R06", "R12", "R13", "R14", "R17", "R21", "R24", "R26"],
-          theoryNote: "遵循 R17 零基线与 R14 色盲可访问性要求；通过 9·24 前后阶段拆解防范辛普森悖论（R21），避免全年整体正收益掩盖前三个季度多数个股承压的事实。",
+          theoryNote: "遵循 R17 零基线与 R14 色盲可访问性要求；通过 9·24 前后阶段拆解观察阶段差异（R21），避免全年整体正收益掩盖前三个季度多数个股承压的事实。",
           tradeoff: "静态期初权重归因未模拟真实盘中加减仓与分红再投（因本地数据集不含个人交易流水，按 R23 绝不编造并在页脚明示口径边界）。",
         },
         {
@@ -1247,7 +1247,7 @@
           encoding: "242 个交易日 → X 轴区间位置；2024-01-02 = 100 指数化净值 → 单 Y 轴垂直位置（显式注明非零起点）；焦点个股采用高饱和粗线、示例组合用深炭实线、沪深 300 用低饱和灰虚线拉开视觉层级。",
           interaction: "底部时间轴 dataZoom 刷选缩放（Explore）同步重算全页 KPI 与视图 1–3 的区间涨跌及贡献（Connect）；悬停 Tooltip 显示当日净值与前复权收盘价（Abstract/Elaborate）。",
           rules: ["R01", "R10", "R11", "R17", "R18", "R20", "R21", "R25", "R26", "R27", "R28", "R29"],
-          theoryNote: "遵循韦伯定律（R10）将不同价位个股与大盘统一至基期=100 对比相对变动；控制纵横比避免夸大波动（R18）；通过 9·24 注释层将市场拐点与数据坐标直接绑定（R29）。",
+          theoryNote: "按 R10 的比较基准规则，将不同价位个股与大盘统一至基期=100 对比相对变动；控制纵横比避免夸大波动（R18）；通过 9·24 注释层将市场拐点与数据坐标直接绑定（R29）。",
           tradeoff: "为避免多曲线视觉过载（R11/R15），折线图同一时刻仅高亮 1 只焦点个股对照组合与大盘；切换其他持仓走势可通过点击视图 1 或视图 2 任意条形一键完成。",
         },
       ]);
@@ -1257,7 +1257,7 @@
       const extraNote = document.createElement("div");
       extraNote.style.marginTop = "6px";
       extraNote.innerHTML =
-        "<strong>示例持仓与归因口径边界（R23 如实披露）：</strong>12 只持仓权重来自 <code>STOCK_DATASET.samplePortfolio12</code> 标注的示例组合（不含个人实盘调仓记录）；2024 全年及 9·24 前后涨跌幅均直接读取自本地真实前复权日线数据，静态收益贡献按「期初示例权重 × 区间真实涨跌幅」计算，组合净值按 12 只标的 2024-01-02 = 100 真实净值加权合成。";
+        "<strong>示例持仓与归因口径边界（R23 如实披露）：</strong>12 只持仓权重来自 <code>STOCK_DATASET.samplePortfolio12</code> 标注的示例组合（权重由数据构建脚本设定，不含个人实盘调仓记录）；2024 全年及 9·24 前后涨跌幅均直接读取自本地真实前复权日线数据，静态收益贡献按「期初示例权重 × 区间真实涨跌幅」计算，组合净值按 12 只标的 2024-01-02 = 100 真实净值加权合成。";
       document.getElementById("pageFooter").appendChild(extraNote);
 
       // 首次完整渲染

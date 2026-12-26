@@ -317,7 +317,7 @@
     }
     .fact-metrics {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       margin: 7px 0;
     }
@@ -367,9 +367,8 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .event-btn-ret {
       flex: 0 0 auto;
@@ -380,6 +379,24 @@
       border-radius: 6px;
       background: var(--card-bg);
       border: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .martini-steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; overflow:visible; }
+      .martini-arrow { display:none; }
+      .chapter-pill { padding:6px 0; font-size:12px; min-width:0; }
+      .martini-meta { flex-wrap:wrap; }
+    }
+    @media (max-width: 430px) {
+      body[data-layout="mobile"] .page-shell, body[data-layout="mobile"] .topbar { width: 100%; min-width: 0; box-sizing: border-box; }
+      .vis-card, .act-section, .fact-box, .fact-metric, .event-btn-left { min-width: 0; }
+      .fact-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fact-metric-v, .fact-metric-k, .fact-box, .event-btn-date { overflow-wrap: anywhere; }
+      .sim-controls, .sim-result-grid, .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-title-wrap, .vis-card-header > div { min-width: 0; max-width: 100%; }
+      .chart-box { min-width: 0; max-width: 100%; }
+      .event-btn { flex-wrap: wrap; }
+      .event-btn-ret { white-space: nowrap; }
     }
 
     /* Interactive holding simulator (Martini Glass rim) */
@@ -436,7 +453,7 @@
 <body data-layout="mobile">
   <header class="topbar">
     <div class="topbar-title-wrap">
-      <span class="role-badge">普通股民 · 手机竖屏马提尼酒杯滚动叙事</span>
+      <span class="role-badge">普通股民 · 持仓复盘</span>
       <h1>比亚迪（002594.SZ）2024 持仓复盘：全年 +46.24% 跑赢沪深 300，但销量与股价并非月月同步</h1>
       <p class="subtitle">基于 2024 前复权真实日线、12 份官方产销快报、4 季度财报与 5 起重大事件；先上下滑动看重点，底部开放自由区间探索</p>
     </div>
@@ -448,22 +465,22 @@
   </header>
 
   <main class="page-shell">
-    <!-- 手机竖屏吸顶：马提尼酒杯 5 步快速跳转进度条（R12 / R14 / R28） -->
-    <nav class="martini-bar" id="chapterNav" aria-label="马提尼酒杯 5 步快速跳转进度条">
+    <!-- 手机竖屏吸顶：持仓复盘章节导航（R12 / R14 / R28） -->
+    <nav class="martini-bar" id="chapterNav" aria-label="持仓复盘章节导航">
       <div class="martini-meta">
-        <span class="martini-stage-tag" id="martiniStageLabel">马提尼酒杯 · 作者引导 1/4</span>
+        <span class="martini-stage-tag" id="martiniStageLabel">年度复盘 1/5</span>
         <button class="cb-mini-btn" id="btnColorblindMini" type="button" aria-label="快速切换色盲友好色板">色板：红涨绿跌</button>
       </div>
       <div class="martini-steps">
-        <button class="chapter-pill active" data-target="act1" data-step="1" type="button">1.跑赢大盘</button>
+        <button class="chapter-pill active" data-target="act1" data-step="1" type="button">大盘</button>
         <span class="martini-arrow" aria-hidden="true">→</span>
-        <button class="chapter-pill" data-target="act2" data-step="2" type="button">2.销量背离</button>
+        <button class="chapter-pill" data-target="act2" data-step="2" type="button">销量</button>
         <span class="martini-arrow" aria-hidden="true">→</span>
-        <button class="chapter-pill" data-target="act3" data-step="3" type="button">3.事件冲击</button>
+        <button class="chapter-pill" data-target="act3" data-step="3" type="button">事件</button>
         <span class="martini-arrow" aria-hidden="true">→</span>
-        <button class="chapter-pill" data-target="act4" data-step="4" type="button">4.财报底盘</button>
+        <button class="chapter-pill" data-target="act4" data-step="4" type="button">财报</button>
         <span class="martini-arrow" aria-hidden="true">→</span>
-        <button class="chapter-pill" data-target="act5" data-step="5" type="button">5.自由探索</button>
+        <button class="chapter-pill" data-target="act5" data-step="5" type="button">试算</button>
       </div>
       <div class="martini-track" aria-hidden="true">
         <div class="martini-fill" id="martiniFill"></div>
@@ -483,7 +500,7 @@
     <!-- ==================== 第一幕：跑赢大盘了吗？ ==================== -->
     <section class="act-section" id="act1" data-act="act1">
       <div class="scrolly-step is-active" data-step-card="act1">
-        <span class="act-badge">第一幕 · 作者引导结论</span>
+        <span class="act-badge">第一幕 · 全年表现</span>
         <h2>2024 拿住比亚迪跑赢大盘和汽车行业了吗？</h2>
         <p id="narAct1"></p>
       </div>
@@ -541,7 +558,7 @@
     <!-- ==================== 第三幕：大事件到底影响多大？ ==================== -->
     <section class="act-section" id="act3" data-act="act3">
       <div class="scrolly-step" data-step-card="act3">
-        <span class="act-badge">第三幕 · 事件冲击拆解</span>
+        <span class="act-badge">第三幕 · 事件前后走势</span>
         <h2>9·24 金融政策、欧盟关税、第五代 DM 到底带来多大波动？</h2>
         <p id="narAct3"></p>
       </div>
@@ -589,8 +606,8 @@
     <!-- ==================== 第五幕：马提尼杯口自由探索与风险提示 ==================== -->
     <section class="act-section" id="act5" data-act="act5">
       <div class="scrolly-step" data-step-card="act5">
-        <span class="act-badge explore">第五幕 · 马提尼杯口自由探索与风险自检</span>
-        <h2>中途最多会浮亏多少？自由试算任意持有区间，并看清三项真实风险</h2>
+        <span class="act-badge explore">第五幕 · 自选区间与回撤试算</span>
+        <h2>从区间高点到后来的低点，最多跌了多少？</h2>
         <p id="narAct5"></p>
       </div>
 
@@ -817,18 +834,18 @@
         const eEuPre = events.find(function (e) { return e.id === "evt-eu-pre"; });
         const eEuFin = events.find(function (e) { return e.id === "evt-eu-final"; });
         document.getElementById("narAct3").innerHTML =
-          "<strong>结论：宏观政策振幅最大，硬核技术超额最强，关税冲击看前期位置。</strong>" +
+          "<strong>结论：不同事件窗口的涨跌各异，还需结合市场背景观察。</strong>" +
           "“9·24”金融政策后 T+5 比亚迪累计 <strong class='" + VisKit.clsBySign(e924.window.t5BydRel) + "'>" + VisKit.fmtArrowPct(e924.window.t5BydRel) + "</strong>（汽车行业 " + VisKit.fmtArrowPct(e924.window.t5AutoRel) + "）；" +
-          "第五代 DM 发布 T0 单日 <strong class='" + VisKit.clsBySign(eDm5.window.t0BydPct) + "'>" + VisKit.fmtArrowPct(eDm5.window.t0BydPct) + "</strong>、T+5 跑赢汽车行业 <strong class='" + VisKit.clsBySign(eDm5.window.t5Excess) + "'>" + VisKit.fmtArrowPct(eDm5.window.t5Excess) + "</strong>；" +
-          "欧盟关税初裁（17.4%）因低于最悲观预期反而 T0 收涨 <strong class='" + VisKit.clsBySign(eEuPre.window.t0BydPct) + "'>" + VisKit.fmtArrowPct(eEuPre.window.t0BydPct) + "</strong>，但 10 月末终裁定案（17.0%）叠加高位回吐，T+5 收跌 <strong class='" + VisKit.clsBySign(eEuFin.window.t5BydRel) + "'>" + VisKit.fmtArrowPct(eEuFin.window.t5BydRel) + "</strong> 且跑输行业 <strong class='" + VisKit.clsBySign(eEuFin.window.t5Excess) + "'>" + VisKit.fmtArrowPct(eEuFin.window.t5Excess) + "</strong>。";
+          "第五代 DM 发布 T0 单日 <strong class='" + VisKit.clsBySign(eDm5.window.t0BydPct) + "'>" + VisKit.fmtArrowPct(eDm5.window.t0BydPct) + "</strong>、T+5 跑赢汽车行业 <strong class='" + VisKit.clsBySign(eDm5.window.t5Excess) + "'>" + (eDm5.window.t5Excess >= 0 ? "+" : "") + eDm5.window.t5Excess.toFixed(2) + " 个百分点" + "</strong>；" +
+          "欧盟关税初裁（17.4%）对应的 T0 收涨 <strong class='" + VisKit.clsBySign(eEuPre.window.t0BydPct) + "'>" + VisKit.fmtArrowPct(eEuPre.window.t0BydPct) + "</strong>，但 10 月末终裁定案（17.0%）对应的 T+5 收跌 <strong class='" + VisKit.clsBySign(eEuFin.window.t5BydRel) + "'>" + VisKit.fmtArrowPct(eEuFin.window.t5BydRel) + "</strong> 且跑输行业 <strong class='" + VisKit.clsBySign(eEuFin.window.t5Excess) + "'>" + (eEuFin.window.t5Excess >= 0 ? "+" : "") + eEuFin.window.t5Excess.toFixed(2) + " 个百分点" + "</strong>。";
 
         const q1 = quarterly[0];
         const q4 = quarterly[3];
         document.getElementById("narAct4").innerHTML =
-          "<strong>结论：盈利底盘扎实，但股价往往提前交易预期。</strong>2024 年比亚迪营收 <strong>" + m.annualRevenueYi.toFixed(2) + " 亿元</strong>、归母净利润 <strong>" + m.annualNetProfitYi.toFixed(2) + " 亿元</strong>、研发投入 <strong>" + m.annualRdInputYi.toFixed(2) + " 亿元</strong>；单季归母净利从 Q1 的 " + q1.netProfitYi.toFixed(2) + " 亿元逐季增长至 Q4 的 <strong>" + q4.netProfitYi.toFixed(2) + " 亿元</strong>。然而 Q4 业绩最高之际，当季股价却因 Q3 大涨后消化预期而回调 <strong class='" + VisKit.clsBySign(q4.quarterStockRet) + "'>" + VisKit.fmtArrowPct(q4.quarterStockRet) + "</strong>。";
+          "<strong>结论：盈利与股价的季度变化并不一致。</strong>2024 年比亚迪营收 <strong>" + m.annualRevenueYi.toFixed(2) + " 亿元</strong>、归母净利润 <strong>" + m.annualNetProfitYi.toFixed(2) + " 亿元</strong>、研发投入 <strong>" + m.annualRdInputYi.toFixed(2) + " 亿元</strong>；单季归母净利从 Q1 的 " + q1.netProfitYi.toFixed(2) + " 亿元逐季增长至 Q4 的 <strong>" + q4.netProfitYi.toFixed(2) + " 亿元</strong>。然而 Q4 业绩最高之际，当季股价回调 <strong class='" + VisKit.clsBySign(q4.quarterStockRet) + "'>" + VisKit.fmtArrowPct(q4.quarterStockRet) + "</strong>。";
 
         document.getElementById("narAct5").innerHTML =
-          "上面四幕已经讲清核心脉络。现在进入<strong>马提尼酒杯底部的自由探索区</strong>：您可以自由选择 2024 年任意买入日与卖出日，直观换算 <strong>10,000 元投入</strong>的期末对比体感与中途最大浮亏，并对照下方三项基于真实数据的持仓风险自检。";
+          "选择两个交易日，看看期初投入 <strong>10,000 元</strong>，到期末会变成多少。最大回撤衡量期间从高点到随后低点的最大跌幅。";
 
         // Three authentic-data risk cards
         const drs = bydStock.dailyReturnStats || {};
@@ -843,7 +860,7 @@
           },
           {
             title: "3. 警惕海外贸易政策与价格战阶段性压制相对收益",
-            body: "2024 年欧盟反补贴终裁定案（17.0%）落地后 5 个交易日内，比亚迪累计 <strong class='text-down'>" + VisKit.fmtArrowPct(eEuFin.window.t5BydRel) + "</strong>，显著跑输同期汽车行业（" + VisKit.fmtArrowPct(eEuFin.window.t5AutoRel) + "）<strong class='text-down'>" + VisKit.fmtArrowPct(eEuFin.window.t5Excess) + "</strong>；2 月“电比油低”价格战启动后 T+5 同样短期跑输行业 <strong class='text-down'>▼ -3.77pct</strong>。后续需持续关注海外关税动向与单车毛利率变化（2024 Q2 毛利率曾短期由 20.71% 回落至 17.41%）。"
+            body: "2024 年欧盟反补贴终裁定案（17.0%）落地后 5 个交易日内，比亚迪累计 <strong class='text-down'>" + VisKit.fmtArrowPct(eEuFin.window.t5BydRel) + "</strong>，显著跑输同期汽车行业（" + VisKit.fmtArrowPct(eEuFin.window.t5AutoRel) + "）<strong class='text-down'>" + (eEuFin.window.t5Excess >= 0 ? "+" : "") + eEuFin.window.t5Excess.toFixed(2) + " 个百分点" + "</strong>；2 月“电比油低”价格战启动后 T+5 同样短期跑输行业 <strong class='text-down'>▼ -3.77pct</strong>。后续需持续关注海外关税动向与单车毛利率变化（2024 Q2 毛利率曾短期由 20.71% 回落至 17.41%）。"
           }
         ].map(function (r) {
           return '<div class="risk-item"><strong>' + r.title + "</strong><br/>" + r.body + "</div>";
@@ -873,11 +890,11 @@
           "</div>" +
           '<div class="kpi-card">' +
           '  <div class="kpi-label">相对沪深 300 超额</div>' +
-          '  <div class="kpi-value ' + VisKit.clsBySign(st.excessHs300) + '">' + VisKit.fmtArrowPct(st.excessHs300) + "</div>" +
+          '  <div class="kpi-value ' + VisKit.clsBySign(st.excessHs300) + '">' + (st.excessHs300 >= 0 ? "+" : "") + st.excessHs300.toFixed(2) + " 个百分点" + "</div>" +
           '  <div class="kpi-sub">同期沪深300 ' + VisKit.fmtArrowPct(st.hs300Ret) + "｜汽车 " + VisKit.fmtArrowPct(st.autoRet) + "</div>" +
           "</div>" +
           '<div class="kpi-card">' +
-          '  <div class="kpi-label">区间最大回撤（浮亏）</div>' +
+          '  <div class="kpi-label">区间最大回撤</div>' +
           '  <div class="kpi-value ' + VisKit.clsBySign(st.maxDd) + '">' + VisKit.fmtArrowPct(st.maxDd) + "</div>" +
           '  <div class="kpi-sub">' + st.ddPeakDate.slice(5) + " 高点 → " + st.ddTroughDate.slice(5) + " 低点</div>" +
           "</div>" +
@@ -1093,7 +1110,7 @@
         VisKit.renderAltSummary("#alt1", "视图 1：2024 相对走势文字核验", [
           "当前观察区间：" + st.startDate + " 至 " + st.endDate + "（共 " + st.tradingDays + " 个交易日）。",
           "区间内比亚迪累计涨跌 " + VisKit.fmtArrowPct(st.bydRet) + "，同期中证全指汽车 " + VisKit.fmtPct(st.autoRet) + "，沪深 300 " + VisKit.fmtPct(st.hs300Ret) + "。",
-          "相对超额：跑赢/跑输沪深 300 " + VisKit.fmtArrowPct(st.excessHs300) + "，相对汽车行业 " + VisKit.fmtArrowPct(st.excessAuto) + "。",
+          "相对超额：跑赢/跑输沪深 300 " + (st.excessHs300 >= 0 ? "+" : "") + st.excessHs300.toFixed(2) + " 个百分点" + "，相对汽车行业 " + (st.excessAuto >= 0 ? "+" : "") + st.excessAuto.toFixed(2) + " 个百分点" + "。",
           "区间内最低前复权收盘价出现在 " + st.minDate + "（" + st.minPrice.toFixed(2) + " 元），最高价出现在 " + st.maxDate + "（" + st.maxPrice.toFixed(2) + " 元）。",
           "口径核验：2024 自然年（较 " + prevYearRow.date + " 收盘 " + prevYearRow.bydClose.toFixed(2) + " 元）比亚迪涨幅 " + VisKit.fmtPct(bydDeep.meta.bydFromPrevYearRet) + "；2024-01-02 指数化基期口径涨幅 " + VisKit.fmtPct(bydDeep.meta.bydFromJan2Ret) + "。"
         ]);
@@ -1230,7 +1247,7 @@
                   align: "right",
                   verticalAlign: "middle",
                   distance: 4,
-                  formatter: "10-11月首破50万\n(" + (octM.sales / 10000).toFixed(1) + "万 / " + (novM.sales / 10000).toFixed(1) + "万)",
+                  formatter: "10月首破50万\n11月继续超过\n(" + (octM.sales / 10000).toFixed(1) + "万 / " + (novM.sales / 10000).toFixed(1) + "万)",
                   fontSize: 9.5,
                   lineHeight: 13,
                   fontWeight: 600,
@@ -1454,7 +1471,7 @@
         VisKit.renderAltSummary("#alt2", "视图 2：月度销量与股价背离核验（含 R29 坐标注释）", [
           "全年 12 个月总销量 " + (bydDeep.meta.annualSalesTotal / 10000).toFixed(2) + " 万辆（同比 +" + bydDeep.meta.annualSalesYoy.toFixed(2) + "%），10–12 月连续突破 50 万辆。",
           "图上重点引线注释一（量减价涨反例）：2024-02 销量 12.23 万辆（同比 -36.84%，全年最低），当月比亚迪股价反而上涨 +12.60%。",
-          "图上重点引线注释二（破 50 万量增价跌背离）：2024-10（50.27 万辆，+66.53%）与 2024-11（50.68 万辆，+67.87%）销量首破 50 万，当月股价分别下跌 -4.67% 与 -6.37%。",
+          "图上重点引线注释二（破 50 万量增价跌背离）：2024-10（50.27 万辆，+66.53%）与 2024-11（50.68 万辆，+67.87%）10 月销量首次突破 50 万、11 月继续超过，当月股价分别下跌 -4.67% 与 -6.37%。",
           "全部量增价跌背离月份共 4 个：" + divergeList.join("；") + "。",
           "快报披露短期效应：12 份官方产销快报披露后首个交易日（T0）6 次收涨、6 次收跌，不存在单向规律。"
         ]);
@@ -1534,7 +1551,7 @@
                 "比亚迪累计相对 T-1：<strong>" + VisKit.fmtArrowPct(s.bydRel) + "</strong>（当日 " + VisKit.fmtArrowPct(s.bydPct) + "）<br/>" +
                 "中证全指汽车：" + VisKit.fmtArrowPct(s.autoRel) + "<br/>" +
                 "沪深 300：" + VisKit.fmtArrowPct(s.hs300Rel) + "<br/>" +
-                "比亚迪相对汽车超额：" + VisKit.fmtArrowPct(s.excessRel)
+                "比亚迪相对汽车超额：" + (s.excessRel >= 0 ? "+" : "") + s.excessRel.toFixed(2) + " 个百分点"
               );
             }
           },
@@ -1611,7 +1628,7 @@
           '<div class="fact-metrics">' +
           '  <div class="fact-metric"><div class="fact-metric-k">T0 单日涨跌</div><div class="fact-metric-v ' + VisKit.clsBySign(ev.window.t0BydPct) + '">' + VisKit.fmtArrowPct(ev.window.t0BydPct) + "</div></div>" +
           '  <div class="fact-metric"><div class="fact-metric-k">T+5 比亚迪累计</div><div class="fact-metric-v ' + VisKit.clsBySign(ev.window.t5BydRel) + '">' + VisKit.fmtArrowPct(ev.window.t5BydRel) + "</div></div>" +
-          '  <div class="fact-metric"><div class="fact-metric-k">T+5 相对汽车超额</div><div class="fact-metric-v ' + VisKit.clsBySign(ev.window.t5Excess) + '">' + VisKit.fmtArrowPct(ev.window.t5Excess) + "</div></div>" +
+          '  <div class="fact-metric"><div class="fact-metric-k">T+5 相对汽车超额</div><div class="fact-metric-v ' + VisKit.clsBySign(ev.window.t5Excess) + '">' + (ev.window.t5Excess >= 0 ? "+" : "") + ev.window.t5Excess.toFixed(2) + " 个百分点" + "</div></div>" +
           "</div>" +
           "<div>" + ev.summary + "</div>" +
           '<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
@@ -1622,7 +1639,7 @@
         VisKit.renderAltSummary("#alt3", "视图 3：5 起重大事件窗口核验", events.map(function (e) {
           return e.date + " " + e.title + "：T0（" + e.window.firstTradingDay + "）比亚迪 " + VisKit.fmtArrowPct(e.window.t0BydPct) +
             "，T+5 比亚迪 " + VisKit.fmtArrowPct(e.window.t5BydRel) + "，汽车行业 " + VisKit.fmtPct(e.window.t5AutoRel) +
-            "，相对超额 " + VisKit.fmtArrowPct(e.window.t5Excess) + "。";
+            "，相对超额 " + (e.window.t5Excess >= 0 ? "+" : "") + e.window.t5Excess.toFixed(2) + " 个百分点" + "。";
         }));
       }
 
@@ -1791,7 +1808,7 @@
           '  <div class="fact-metric-v ' + VisKit.clsBySign(st.bydRet) + '">' + VisKit.fmtArrowPct(st.bydRet) + "</div>" +
           "</div>" +
           '<div class="fact-metric">' +
-          '  <div class="fact-metric-k">中途最大回撤（浮亏）</div>' +
+          '  <div class="fact-metric-k">中途最大回撤</div>' +
           '  <div class="fact-metric-v ' + VisKit.clsBySign(st.maxDd) + '">' + VisKit.fmtArrowPct(st.maxDd) + "</div>" +
           "</div>" +
           '<div class="fact-metric">' +
@@ -1800,7 +1817,7 @@
           "</div>" +
           '<div class="fact-metric">' +
           '  <div class="fact-metric-k">相对沪深 300 超额</div>' +
-          '  <div class="fact-metric-v ' + VisKit.clsBySign(st.excessHs300) + '">' + VisKit.fmtArrowPct(st.excessHs300) + "</div>" +
+          '  <div class="fact-metric-v ' + VisKit.clsBySign(st.excessHs300) + '">' + (st.excessHs300 >= 0 ? "+" : "") + st.excessHs300.toFixed(2) + " 个百分点" + "</div>" +
           "</div>";
 
         document.getElementById("simMoneySummary").innerHTML =
@@ -1882,7 +1899,7 @@
 
         VisKit.renderAltSummary("#alt5", "视图 5：选定持有区间回撤与收益测算核验", [
           "当前试算持有区间：" + st.startDate + " 至 " + st.endDate + "（" + st.tradingDays + " 个交易日）。",
-          "比亚迪区间收益 " + VisKit.fmtArrowPct(st.bydRet) + "，同期沪深 300 " + VisKit.fmtArrowPct(st.hs300Ret) + "，超额收益 " + VisKit.fmtArrowPct(st.excessHs300) + "。",
+          "比亚迪区间收益 " + VisKit.fmtArrowPct(st.bydRet) + "，同期沪深 300 " + VisKit.fmtArrowPct(st.hs300Ret) + "，超额收益 " + (st.excessHs300 >= 0 ? "+" : "") + st.excessHs300.toFixed(2) + " 个百分点" + "。",
           "假设投入 10,000 元通俗换算：同期持有比亚迪期末约 " + bydFinalText + " 元 vs 同期持有沪深 300 期末约 " + hs300FinalText + " 元（差额 " + diffText + "；按日线前复权收盘价测算，不含税费）。",
           "持有中途最大回撤（从区间内前高至后续低点的最大跌幅）：" + VisKit.fmtArrowPct(st.maxDd) + "（峰值日 " + st.ddPeakDate + " → 谷值日 " + st.ddTroughDate + "）。",
           "全页提示：拖动视图 1 时间轴滑块或调整本区起止日期下拉框，两个视图与顶部 KPI 会保持实时双向联动。"
@@ -2063,11 +2080,11 @@
       const stageTagEl = document.getElementById("martiniStageLabel");
       const progressFillEl = document.getElementById("martiniFill");
       const actStageMeta = {
-        act1: { step: 1, text: "马提尼酒杯 · 作者引导 1/4（跑赢大盘）", isRim: false },
-        act2: { step: 2, text: "马提尼酒杯 · 作者引导 2/4（销量背离）", isRim: false },
-        act3: { step: 3, text: "马提尼酒杯 · 作者引导 3/4（事件冲击）", isRim: false },
-        act4: { step: 4, text: "马提尼酒杯 · 作者引导 4/4（财报底盘）", isRim: false },
-        act5: { step: 5, text: "马提尼杯口 · 自由探索 5/5（回撤试算）", isRim: true }
+        act1: { step: 1, text: "年度复盘 1/5（跑赢大盘）", isRim: false },
+        act2: { step: 2, text: "年度复盘 2/5（销量背离）", isRim: false },
+        act3: { step: 3, text: "年度复盘 3/5（事件前后）", isRim: false },
+        act4: { step: 4, text: "年度复盘 4/5（季度财报）", isRim: false },
+        act5: { step: 5, text: "自主试算 5/5", isRim: true }
       };
 
       function setActiveAct(actId) {
@@ -2147,13 +2164,13 @@
           encoding: "交易日期 → X 轴水平位置；指数化净值/前复权价 → Y 轴垂直位置；标的层级 → 色相与线宽预注意分层（比亚迪粗主色线 2.6px，汽车行业次级细实线 1.5px，沪深 300 浅灰虚线 1.4px）；9·24 窗口、联动月高亮区与高低点 → 坐标注释层（全链路同步色盲安全色板与 ▲/▼ 箭头）。",
           interaction: "顶部吸顶马提尼 5 步进度条一键定位（R28）、底部滑块与手势缩放（Explore）、快捷阶段筛选（Filter）、指数化/复权价与全页色盲色板切换（Encode）、缩放实时联动顶部 KPI 与视图 5 回撤/10,000 元试算（Connect）。",
           rules: ["R01", "R04", "R10", "R11", "R12", "R14", "R17", "R18", "R21", "R24", "R25", "R26", "R28", "R29"],
-          theoryNote: "遵循韦伯定律（R10）统一归基至 100 消除点位与股价量级差；遵循预注意层级（R11）只突出比亚迪主线；折线图在 Y 轴明确标注“非零起点”（R17），并保留 9·24 前后阶段切换防止辛普森悖论（R21）；第 2 轮已核查所有背景带、高低点与价格面积填充均 100% 同步色盲色板（R14）。",
-          tradeoff: "弱化了单日成交量与 K 线日内高低影线，也不展示 18 只全市场龙头细节；日内换手与收盘明细可通过悬停 Tooltip 补充，持仓最大浮亏则由视图 5 水下回撤图专门补足。"
+          theoryNote: "按 R10 的比较基准规则，统一归基至 100 消除点位与股价量级差；遵循预注意层级（R11）只突出比亚迪主线；折线图在 Y 轴明确标注“非零起点”（R17），并保留 9·24 前后阶段切换观察阶段差异；分段时要保留全年上下文（R21）；第 2 轮已核查所有背景带、高低点与价格面积填充均 100% 同步色盲色板（R14）。",
+          tradeoff: "弱化了单日成交量与 K 线日内高低影线，也不展示 18 只全市场龙头细节；日内换手与收盘明细可通过悬停 Tooltip 补充，持仓最大回撤则由视图 5 水下回撤图专门补足。"
         },
         {
           viewName: "月度销量 vs 当月比亚迪股价涨跌幅对照",
           chartType: "共享 X 轴上下对齐分面双柱状图（严格双零基线 + R29 坐标引线注释层）",
-          encoding: "1–12 月 → 共享 X 轴位置；上子图月度销量（万辆）→ 零基线柱体高度与顺序色深浅（色盲模式下自动切为紫罗兰/洋红，与下子图“暖橙涨/深蓝跌”彻底语义分离）；下子图当月股价涨跌幅（%）→ 零轴对称正负柱体高度 + 发散色 + 全量 ▲/▼ 冗余箭头；反差核心月份（2 月量减价涨、10–11 月破 50 万量增价跌）→ 上下分面配对带圆点引线标注卡。",
+          encoding: "1–12 月 → 共享 X 轴位置；上子图月度销量（万辆）→ 零基线柱体高度与顺序色深浅（色盲模式下自动切为紫罗兰/洋红，与下子图“暖橙涨/深蓝跌”彻底语义分离）；下子图当月股价涨跌幅（%）→ 零轴对称正负柱体高度 + 发散色 + 全量 ▲/▼ 冗余箭头；反差核心月份（2 月销量同比下降、股价上涨、10–11 月破 50 万量增价跌）→ 上下分面配对带圆点引线标注卡。",
           interaction: "不点击即可随屏直读 2 月与 10–11 月反差引线注释；点击任意月份柱体展开当月产销快报核验卡及巨潮资讯官方 PDF 外链（Select / Abstract-Elaborate），并同步在视图 1 主走势上高亮该月区间（Connect）；一键筛查 4 个“量增价跌”背离月与 2 月反例并动态切换对应引线注释（Filter）。",
           rules: ["R05", "R06", "R11", "R12", "R13", "R14", "R17", "R20", "R21", "R24", "R26", "R29"],
           theoryNote: "采用上下对齐独立 grid 分面彻底消除双 Y 轴误导（R20）；纯柱状图严格零基线（R17）；第 1 轮叠加 R29 坐标引线注释层实现滑屏秒懂反差，第 2 轮进一步在色盲模式下将非涨跌基本面柱体与下跌深蓝语义解耦并全量补齐柱端与引线 ▲/▼ 冗余符号（R12/R14）。",
@@ -2166,7 +2183,7 @@
           interaction: "点击 5 枚事件卡片切换事件窗口（Select / Explore），展开原始新闻权威链接（Abstract/Elaborate），并同步在视图 1 全年走势上标记该事件精确发生日（Connect）。",
           rules: ["R10", "R11", "R12", "R14", "R21", "R22", "R23", "R26", "R29"],
           theoryNote: "以 T-1=0% 相对参照使不同价位区间的 5 起事件可直接横向比对冲击力度（R10）；通过与视图 1 联动标出全年位置，确保查看 10 天微观事件窗口时绝不丢失全年走势上下文（R21）。",
-          tradeoff: "固定 T-5~T+5 短期窗口无法完整反映事件更长期（如 1–3 个月）的慢变量影响，且短窗口内可能叠加同期宏观行情（如 9·24 窗口与大盘共振）；因此同时给出汽车行业参照线与相对超额加以剥离。"
+          tradeoff: "固定 T-5~T+5 短期窗口无法完整反映事件更长期（如 1–3 个月）的慢变量影响，且短窗口内可能叠加同期宏观行情（如 9·24 窗口与大盘共振）；因此同时给出汽车行业参照线与收益率之差作对照，但不能据此剥离市场影响或确定因果。"
         },
         {
           viewName: "2024 Q1–Q4 单季度盈利/营收 vs 当季股价涨跌",
@@ -2178,12 +2195,12 @@
           tradeoff: "仅展示 4 个单季度汇总值，未拆分汽车业务与手机部件业务的细项利润率，也未纳入历年跨年度财报对比（数据集严格聚焦 2024 年度）。"
         },
         {
-          viewName: "动态水下回撤曲线与任意持有区间试算（马提尼杯口）",
+          viewName: "动态水下回撤曲线与任意持有区间试算（自由探索）",
           chartType: "0% 顶基线水下回撤折线面积图 + 双向联动区间试算器 + 10,000 元通俗体感换算",
           encoding: "交易日期 → X 轴位置；相对区间前高回撤幅度（%）→ Y 轴向下深度与半透明阴影面积（同步色盲蓝/传统绿）；最大回撤低点 → 带 ▼ 箭头的坐标注释点；底部试算卡片与 10,000 元投入换算条均带 ▲/▼ 冗余符号并同步色盲色板。",
           interaction: "自由选择假设买入日/卖出日或一键切换 3 个典型股民情境（Explore），同步展示 10,000 元持有比亚迪 vs 沪深 300 期末直观金额与差额，并双向联动视图 1 时间轴与顶部 KPI（Connect）；支持吸顶进度条一键直达与全局重置（R26/R27）。",
           rules: ["R04", "R12", "R14", "R24", "R25", "R26", "R27", "R28", "R29", "R30"],
-          theoryNote: "落实马提尼酒杯叙事体裁（R28）底部开放探索杯口，并经第 2 轮迭代增加面向普通股民的 10,000 元投入期末直观换算（R04 角色适配、R27 缩小评估鸿沟），配合吸顶 5 步进度条与全链路色盲同步（R12/R14），实现零障碍自助复盘。",
+          theoryNote: "按马提尼酒杯结构（R28）先引导阅读、再开放区间选择，并经第 2 轮迭代增加面向普通股民的 10,000 元投入期末直观换算（R04 角色适配、R27 缩小评估鸿沟），配合吸顶 5 步进度条与全链路色盲同步（R12/R14），方便读者按需跳转。",
           tradeoff: "按前复权日线收盘价测算，不含交易佣金、印花税、分批加减仓成本及盘中瞬时极值；结果仅用于历史持仓体感复盘与风险认知，不构成未来收益预测。"
         }
       ];

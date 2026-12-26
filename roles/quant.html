@@ -366,7 +366,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-title-wrap">
-      <span class="role-badge">量化研究员 · 强读者驱动多因子探索工作台</span>
+      <span class="role-badge">量化研究员 · 风险与收益</span>
       <h1>2024 A 股 18 只跨行业龙头多因子、相关性与风险收益分析工作台</h1>
       <p class="subtitle">前复权日线（2024-01-02 至 2024-12-31，242 交易日）｜曲线默认 2024-01-02 = 100 指数化，同步展示较 2023-12-29 自然年涨跌幅｜夏普 Rf = 2.0%</p>
     </div>
@@ -375,7 +375,7 @@
       <button class="btn btn-export" id="btnExportCsvTop" type="button">导出筛选明细 CSV</button>
       <button class="btn" id="btnColorblind" type="button">色盲友好模式（橙涨/蓝跌）</button>
       <button class="btn" id="btnResetAll" type="button">一键重置筛选</button>
-      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡（R30）</button>
+      <button class="btn btn-primary" id="btnRationale" type="button">查看设计理由卡</button>
     </div>
   </header>
 
@@ -557,7 +557,7 @@
         <div class="vis-card-header">
           <div>
             <h2 class="vis-card-title">因子与风险收益明细表（点击列标题排序 · 点击行聚焦 · 勾选叠加对比）</h2>
-            <p class="vis-card-sub">同步列示当前窗口指数化区间收益与较 2023-12-29 自然年涨跌幅；最多勾选 4 只置顶彩色曲线（R15 类别上限）</p>
+            <p class="vis-card-sub">同步列示当前窗口指数化区间收益与较 2023-12-29 自然年涨跌幅；最多勾选 4 只置顶彩色曲线（本页显示数量限制）</p>
           </div>
           <div class="vis-controls">
             <button class="btn btn-export" id="btnExportCsvTable" type="button">导出当前筛选明细 CSV</button>
@@ -1038,7 +1038,7 @@
 
         const benchRetSub = ctx.benchObj
           ? ("同期" + ctx.benchObj.raw.name + " " + VisKit.fmtArrowPct(ctx.benchObj.metrics.windowRet) +
-             " ｜ 超额 " + VisKit.fmtArrowPct(eqRet - ctx.benchObj.metrics.windowRet))
+             " ｜ 超额 " + (eqRet - ctx.benchObj.metrics.windowRet).toFixed(2) + " 个百分点")
           : "未选择对照基准";
 
         const kpiHtml = [
@@ -1106,8 +1106,7 @@
         const maxMcap = Math.max.apply(null, STOCKS.map(function (s) { return s.totalMcapYi; }));
         // R08 / R09：面积严格与总市值成正比 => 直径 d ∝ sqrt(totalMcapYi)
         function bubbleDiameter(mcap) {
-          const ratio = Math.sqrt(Math.max(100, mcap) / maxMcap);
-          return Math.round(11 + ratio * 31); // 11px ~ 42px
+          return 42 * Math.sqrt(Math.max(0, mcap) / maxMcap);
         }
 
         const activeList = ctx.filteredList;
@@ -1141,7 +1140,7 @@
                   shadowColor: "rgba(15, 23, 42, 0.25)",
                 },
             label: {
-              show: !isFilteredOut,
+              show: !isFilteredOut && isFocus,
               position: "top",
               distance: 4,
               formatter: function () {
@@ -1166,6 +1165,7 @@
               name: g,
               type: "scatter",
               data: gPts,
+              labelLayout: { hideOverlap: true },
               itemStyle: { color: gColor },
               emphasis: { scale: 1.15 },
             });
@@ -1176,6 +1176,7 @@
             name: "入选标的",
             type: "scatter",
             data: pts,
+            labelLayout: { hideOverlap: true },
             emphasis: { scale: 1.15 },
           });
           if (mode === "sharpe") {
@@ -1279,14 +1280,16 @@
           animationDuration: 300,
           grid: {
             left: 58,
-            right: mode === "group" ? 26 : 80,
-            top: 42,
+            right: mode === "group" ? 38 : 100,
+            top: 76,
             bottom: 48,
           },
           legend: mode === "group"
             ? {
                 top: 4,
-                left: 8,
+                left: 58,
+                right: 10,
+                type: "scroll",
                 itemWidth: 10,
                 itemHeight: 10,
                 textStyle: { color: ax.textColor, fontSize: 11.5 },
@@ -1337,7 +1340,8 @@
           },
           yAxis: {
             type: "value",
-            name: "区间指数化收益率 (%)",
+            name: "收益率 (%)",
+            nameGap: 12,
             nameTextStyle: { color: ax.textColor, fontSize: 12 },
             scale: true,
             axisLabel: { color: ax.subTextColor, formatter: "{value}%" },
@@ -1633,7 +1637,7 @@
             '</div>' +
             '<div class="pair-div-cell">' +
             '  <div class="pair-div-title">② 区间收益差（A - B）</div>' +
-            '  <div class="pair-div-val ' + VisKit.clsBySign(pd.retSpread) + '">' + VisKit.fmtArrowPct(pd.retSpread) + '</div>' +
+            '  <div class="pair-div-val ' + VisKit.clsBySign(pd.retSpread) + '">' + pd.retSpread.toFixed(2) + " 个百分点" + '</div>' +
             '  <div class="pair-div-sub">A：' + VisKit.fmtPct(pd.itemA.windowRet) + ' ｜ B：' + VisKit.fmtPct(pd.itemB.windowRet) + '</div>' +
             '</div>' +
             '<div class="pair-div-cell">' +
@@ -1794,7 +1798,7 @@
         VisKit.renderAltSummary("#altNavDd", "视图 3：动态净值与水下回撤双联时序图", [
           "当前评估窗口：" + DATES[ctx.sIdx] + " 至 " + DATES[ctx.eIdx] + "（" + ctx.nDays + " 交易日），基期口径：" + (isWindowBase ? "窗口首日=100" : "2024-01-02=100") + "，纵轴：" + (isLog ? "对数坐标" : "线性坐标（非零起点）") + "。",
           "聚焦标的对比：" + focusMetrics.join("；") + "。",
-          pd ? ("配对分散化检验（" + pd.itemA.name + " × " + pd.itemB.name + "）：Pearson r = " + pd.corr.toFixed(3) + "，区间收益差（A-B）= " + VisKit.fmtArrowPct(pd.retSpread) + "；50%/50% 日度等权组合区间收益 " + VisKit.fmtArrowPct(pd.mixMetrics.windowRet) + "、年化波动 " + pd.mixMetrics.annVol.toFixed(2) + "%（较单股均值 " + pd.avgSingleVol.toFixed(2) + "% 降波 " + pd.volReductionPct.toFixed(1) + "%）、最大回撤 " + pd.mixMetrics.maxDrawdown.toFixed(2) + "%（单股均值 " + pd.avgSingleDd.toFixed(2) + "%）。") : "",
+          pd ? ("配对分散化检验（" + pd.itemA.name + " × " + pd.itemB.name + "）：Pearson r = " + pd.corr.toFixed(3) + "，区间收益差（A-B）= " + pd.retSpread.toFixed(2) + " 个百分点" + "；50%/50% 日度等权组合区间收益 " + VisKit.fmtArrowPct(pd.mixMetrics.windowRet) + "、年化波动 " + pd.mixMetrics.annVol.toFixed(2) + "%（较单股均值 " + pd.avgSingleVol.toFixed(2) + "% 降波 " + pd.volReductionPct.toFixed(1) + "%）、最大回撤 " + pd.mixMetrics.maxDrawdown.toFixed(2) + "%（单股均值 " + pd.avgSingleDd.toFixed(2) + "%）。") : "",
           ctx.benchObj ? ("对照基准 " + ctx.benchObj.raw.name + " 同期区间收益 " + VisKit.fmtArrowPct(ctx.benchObj.metrics.windowRet) + "，最大回撤 " + ctx.benchObj.metrics.maxDrawdown.toFixed(2) + "%。") : "当前未叠加基准指数。",
         ].filter(Boolean));
       }
@@ -2203,7 +2207,7 @@
 
         const headers = [
           "窗口起止", "交易日数", "基准口径标记",
-          "股票代码", "股票名称", "一级行业", "行业大类",
+          "股票代码", "股票名称", "行业", "行业大类",
           "区间指数化收益率(%)", "2024自然年涨跌幅(较2023-12-29,%)",
           "同期基准收益率(%)", "相对基准超额(%)",
           "区间年化波动率(%)", "区间最大回撤(%)", "回撤峰值日", "回撤谷底日",
@@ -2454,7 +2458,7 @@
           encoding: "区间年化波动率(%) → X 轴空间位置；区间指数化收益率(%) → Y 轴空间位置；总市值快照(亿元) → 气泡面积（半径严格按平方根 √市值 映射）；行业大类 / 夏普 / PE(TTM) → 可切换色相（定性/发散/顺序色板）。",
           interaction: "支持按行业大类、夏普、回撤与 PE 门槛筛选（Filter）；切换着色维度（Encode）；点击任意气泡设为焦点 A 并同步联动净值与分布图（Select / Connect）；悬停查看双口径收益率与估值快照（Abstract/Elaborate）。",
           rules: ["R01", "R05", "R07", "R08", "R09", "R11", "R13", "R15", "R24"],
-          theoryNote: "遵循 Cleveland & McGill 通道有效性排序，将核心风险-收益映射到最高精度的 X/Y 空间位置；气泡半径严格按平方根校正避免视觉夸大，且类别色严格控制在 5 组以内（≤7 色相上限）。",
+          theoryNote: "遵循 Cleveland & McGill 通道有效性排序，将核心风险-收益映射到最高精度的 X/Y 空间位置；气泡半径严格按平方根校正避免视觉夸大，且类别色严格控制在 5 组以内（约六类的项目建议）。",
           tradeoff: "单张截面气泡图隐藏了收益率的时间路径与盘中回撤过程，且面积感知受斯蒂文思幂定律（p≈0.7）影响不适合精确读市值；由视图 3（时序净值与水下回撤）及右下角可排序因子明细表予以补足。",
         },
         {
@@ -2463,7 +2467,7 @@
           encoding: "股票池 18 只标的（按 5 大行业聚类排序）→ X/Y 离散位置；区间日收益率 Pearson 相关系数 [-1, +1] → 对称中性中点发散色阶（绿-灰-红，色盲模式一键切换为蓝-灰-橙）+ 单元格精确数值标签。",
           interaction: "随时间轴刷选或“9·24 前/后”预设实时重算全部 18×18 相关系数（Explore / Filter）；点击任意非对角单元格即锁定该股票对为焦点 A × B 并联动刷新净值曲线与分布直方图（Select / Connect）。",
           rules: ["R05", "R13", "R14", "R16", "R21", "R24", "R26"],
-          theoryNote: "禁用亮度非单调的彩虹色板（Borland & Taylor 2007），锁定 [-1, +1] 对称零点避免夸大弱相关；显式批注“相关性不等于因果性”，并通过 9·24 前后动态重算防范总量均值掩盖结构分化（辛普森悖论）。",
+          theoryNote: "禁用亮度非单调的彩虹色板（Borland & Taylor 2007），锁定 [-1, +1] 对称零点避免夸大弱相关；显式批注“相关性不等于因果性”，并通过 9·24 前后动态重算观察相关性在不同阶段的变化；比较时需同时核对区间长度和样本数。",
           tradeoff: "Pearson 相关系数仅刻画线性共变，无法反映极端行情下的非对称尾部相依或领先滞后关系；点击任意股票对后可通过视图 3 双股净值/回撤走势与视图 4 日收益尾部直方图做进一步核验。",
         },
         {
@@ -2472,7 +2476,7 @@
           encoding: "242 个交易日 → 共享 X 轴；指数化净值（基期=100）→ 上方独立网格 Y 轴位置；水下回撤(%) → 下方独立网格 Y 轴位置与浅色填充；最多 4 只聚焦单股采用实线高区分度色相，50%/50% 日度等权组合采用长虚线独立紫色（色盲安全），基准指数采用灰虚线，其余入选股以低透明度浅灰作 Focus+Context 背景；顶部检验条用颜色 + ▲/▼ 符号冗余呈现 r、A-B 收益差及降波/回撤改善幅度。",
           interaction: "拖拽底部 dataZoom 时间轴滑块同步实时重算全局 4 视图、配对分散化检验条、KPI 与明细表（Explore / Filter / Connect）；一键勾选叠加或隐藏 50%/50% 等权组合净值与回撤虚线，并支持切换基期归一口径与线性/对数坐标（Encode / Reconfigure / Abstract-Elaborate）。",
           rules: ["R10", "R11", "R12", "R14", "R15", "R17", "R18", "R19", "R20", "R21", "R26", "R27", "R28"],
-          theoryNote: "遵循韦伯定律统一基期相对比例；严格禁用重叠双 Y 轴改用独立 gridIndex 上下对齐；50%/50% 组合采用日度等权再平衡（r_p = 0.5 r_A + 0.5 r_B），与上方展示的 Pearson r 严格满足马科维茨方差降波恒等式，且总高亮色相仍 ≤ 6（严守 R15 ≤ 7 上限）。",
+          theoryNote: "统一基期，比较相对变化；严格禁用重叠双 Y 轴改用独立 gridIndex 上下对齐；50%/50% 组合采用日度等权再平衡（r_p = 0.5 r_A + 0.5 r_B），与上方展示的 Pearson r 严格满足马科维茨方差降波恒等式，且总高亮色相仍 ≤ 6（作为项目配色建议）。",
           tradeoff: "50%/50% 日度等权再平衡假设零交易佣金、零冲击成本且忽略涨跌停成交限制，实际实盘再平衡会产生一定换手磨损；同时前景彩色单股上限为 4 条，其余标的需通过明细表勾选或背景灰线观察。",
         },
         {

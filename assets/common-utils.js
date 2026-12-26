@@ -102,6 +102,39 @@
     }
   }
 
+  const ruleSources = {
+  "R01": "第二课 39–42",
+  "R02": "作业 2.3",
+  "R03": "作业 2.1，第三课 23",
+  "R04": "作业第三节",
+  "R05": "第二课 23–28",
+  "R06": "第五课 2–5",
+  "R07": "第二课 68–72",
+  "R08": "作业附录 A，第四课 12–16",
+  "R09": "第四课 16",
+  "R10": "第四课 8–9",
+  "R11": "第四课 23–30",
+  "R12": "第四课 39、68–69",
+  "R13": "第六课 76–77",
+  "R14": "第六课 37、105",
+  "R15": "第六课 105",
+  "R16": "第六课 44",
+  "R17": "第五课 9–10",
+  "R18": "第五课 11–16",
+  "R19": "第五课 23–24",
+  "R20": "第五课 39–42",
+  "R21": "第五课 43–60",
+  "R22": "第五课 61–64",
+  "R23": "作业第三节，第三课 7–14",
+  "R24": "第七课 11",
+  "R25": "作业 2.2，第七课 25",
+  "R26": "第七课 20–21",
+  "R27": "第七课 2、9",
+  "R28": "第九课 9、36",
+  "R29": "第九课 14",
+  "R30": "作业 2.3"
+};
+
   function initRationaleDrawer(toggleBtnSelector, cards) {
     let backdrop = document.getElementById("rationaleBackdrop");
     let drawer = document.getElementById("rationaleDrawer");
@@ -119,7 +152,7 @@
       drawer.setAttribute("aria-label", "可视化设计理由卡侧栏");
       drawer.innerHTML =
         '<div class="rationale-drawer-head">' +
-        '  <div><strong>设计理由卡（R30）</strong><div style="font-size:11.5px;color:var(--text-subtle);">每张视图的编码、交互、课程理论出处与盲区披露</div></div>' +
+        '  <div><strong>设计理由</strong><div style="font-size:11.5px;color:var(--text-subtle);">图表如何回答问题，又省略了哪些细节</div></div>' +
         '  <button class="btn" id="closeRationaleBtn" type="button">关闭</button>' +
         "</div>" +
         '<div class="rationale-drawer-body" id="rationaleBody"></div>';
@@ -131,7 +164,7 @@
       .map(function (c, i) {
         const rulesHtml = (c.rules || [])
           .map(function (r) {
-            return '<span class="rule-tag">' + r + "</span>";
+            return '<span class="rule-tag" title="' + (ruleSources[r] || "") + '">' + r + "</span>";
           })
           .join("");
         return (
@@ -142,18 +175,33 @@
           '  <div class="rationale-row"><strong>交互设计：</strong>' + c.interaction + "</div>" +
           '  <div class="rationale-row"><strong>理论依据：</strong><div style="margin-top:4px;">' + rulesHtml + "</div>" + (c.theoryNote || "") + "</div>" +
           '  <div class="rationale-row"><strong>弱化或隐藏了什么：</strong>' + c.tradeoff + "</div>" +
+          '<details style="margin:6px 0;color:var(--text-muted);font-size:12px"><summary style="cursor:pointer">查看依据和课件页码</summary>' +
+          (c.rules || []).map(r => '<div>' + r + '　' + (ruleSources[r] || '参见规则文件') + '</div>').join("") +
+          '<div>页码按 PDF 阅读器顺序计。</div></details>' +
           "</section>"
         );
       })
       .join("");
 
     function setOpen(open) {
+      drawer.setAttribute("aria-hidden", String(!open));
+      drawer.inert = !open;
+      if(btn)btn.setAttribute("aria-expanded",String(open));
+      if(open) drawer.querySelector("#closeRationaleBtn")?.focus({preventScroll:true});
+      else if(btn) btn.focus({preventScroll:true});
       backdrop.classList.toggle("open", open);
       drawer.classList.toggle("open", open);
     }
     const btn = typeof toggleBtnSelector === "string" ? document.querySelector(toggleBtnSelector) : toggleBtnSelector;
-    if (btn) btn.addEventListener("click", function () { setOpen(true); });
+    drawer.inert = true;
+    drawer.setAttribute("aria-hidden","true");
+    if (btn) {
+      btn.setAttribute("aria-expanded","false");
+      btn.setAttribute("aria-controls","rationaleDrawer");
+      btn.addEventListener("click", function () { setOpen(true); });
+    }
     backdrop.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && drawer.classList.contains("open"))setOpen(false); });
     const closeBtn = drawer.querySelector("#closeRationaleBtn");
     if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false); });
   }
@@ -163,7 +211,7 @@
     if (!el) return;
     el.innerHTML =
       '<details class="alt-summary" data-alt-summary="true">' +
-      "  <summary>文字替代说明与数据核验摘要（无障碍 / R27）— " + title + "</summary>" +
+      "  <summary>查看数据摘要　" + title + "</summary>" +
       "  <ul>" +
       bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") +
       "  </ul>" +
@@ -184,12 +232,13 @@
     if (!el || !meta) return;
     el.innerHTML =
       '<div data-source-footer="true">' +
-      "  <strong>数据来源、口径与获取时间（R23）：</strong>" +
+      "  <strong>数据说明　</strong>" +
       "  <span>" + meta.datasetName + "</span> ｜ " +
       "  <span>覆盖区间：" + meta.dateRange[0] + " 至 " + meta.dateRange[1] + "（" + meta.tradingDays2024 + " 个交易日）</span> ｜ " +
       "  <span>数据抓取时间：" + meta.fetchedAt + "</span>" +
-      "  <div><strong>复权与口径：</strong>" + meta.priceAdjust + "。" + (meta.noteMarketCap || "") + "</div>" +
+      "  <div><strong>计算口径　</strong>" + meta.priceAdjust + "。" + (meta.noteMarketCap || "") + "</div>" +
       "  <ul>" + (meta.sources || []).map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>" +
+      '<div>图表使用 <a href="https://echarts.apache.org/" target="_blank" rel="noopener">Apache ECharts 5.5.1</a>。比亚迪经营资料沿用作业 1 的数据快照，原数据整理于 2026-11-26。</div>' +
       "</div>";
   }
 
